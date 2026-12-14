@@ -1,0 +1,36 @@
+# Changelog
+
+Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
+
+## [0.2.0] - 2026-12-14
+
+Pins: vasya-engine v0.7.2, vasyaapp v0.12.0 (engine v0.7.1), vasyaapp-native main f485594 (engine v0.7.2), vasya-landing-astro 9ddd36b, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- **WhatsApp as a provider** (engine v0.5.0): chat-export import and the official Business Cloud API, with a signed webhook.
+- **Personal WhatsApp numbers** (engine v0.6.0) through a separate sidecar program, `vasya-engine/sidecars/whatsapp-personal`, kept out of the engine build on purpose: it breaks WhatsApp's terms and its library links a different SQLite.
+- **Several translation providers** (engine v0.7.0): OpenRouter, OpenAI-compatible and Anthropic native, with presets; originals stay readable on both sides.
+- **MCP for Claude Code** (vasya-mcp 0.3.0 in vasyaapp): WhatsApp and email through generic provider tools.
+- **Messengers settings** in vasyaapp 0.12.0: add WhatsApp accounts, link by QR, read, translate, reply.
+- `vasya-engine` now appears in the README and is the shared engine of both apps.
+
+### Changed
+
+- Events on the SSE stream carry a `provider` field (engine v0.7.2).
+- vasyaapp-native follows the engine (v0.3.0 to v0.7.2); it has no UI for the new providers yet.
+
+### Fixed
+
+- Agent keys with an account allowlist could reach other accounts through the generic provider routes (engine v0.7.1).
+- WhatsApp events never reached the SSE stream (engine v0.7.2).
+
+## [0.1.0] - 2026-11-21
+
+Pins: vasya-engine v0.3.0, vasyaapp (QR login, bulk leave), vasyaapp-native on engine v0.3.0.
+
+### Added
+
+- Workspace with submodules (vasyaapp, vasyaapp-native, vasya-landing, vasya-landing-astro, vasya-backend, sdvg-vasyapp).
+- `vasya-engine` submodule: the Telegram core and the REST/GraphQL server shared by both apps, with pluggable providers (Telegram, then Email in v0.3.0).
+- Design notes: `docs/architecture-audit.md`, `docs/provider-modules.md`.

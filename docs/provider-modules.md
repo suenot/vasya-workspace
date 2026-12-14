@@ -102,8 +102,12 @@ with an in-app warning about ToS and ban risk before the user links an account.
    Telegram account and login routes answer `404 provider_disabled` when it is off.
    Not yet: generic `/api/v1/{provider}/...` chat routes, `provider` in SSE events.
 3. ~~Email provider (IMAP/SMTP)~~ done in vasya-engine v0.3.0: TLS-only IMAP/SMTP, accounts at `/api/v1/email/accounts` (human session only, encrypted per user), generic `/api/v1/providers/{id}/accounts/{acc}/chats...` routes. Not yet: `provider` in SSE events, settings UI.
-4. WhatsApp import, then Cloud API.
-5. Settings UI: provider list with enable/disable and capability-driven views.
+4. ~~WhatsApp import, then Cloud API~~ done in vasya-engine v0.5.0. Import parses iOS and Android text exports (stable ids, re-import adds nothing twice); Cloud API sends through Graph API and receives through a signed webhook (`/api/v1/whatsapp/webhook/{owner}/{acc}`, 24 h free-text window enforced). Accounts live at `/api/v1/whatsapp/accounts`, encrypted per user, human session only.
+5. ~~Personal WhatsApp account (tier 3)~~ done in vasya-engine v0.6.0, **as a separate sidecar program, not a Cargo feature**: the unofficial library links a different SQLite than the Telegram session store, so it cannot live in the same build. `sidecars/whatsapp-personal` talks to vasya-server over loopback with a shared bearer token; the server refuses a personal account unless the sidecar is configured and the request says `accept_tos_risk`. Verified: start, QR, auth, send guard, remove. Never linked to a real number.
+6. Translation providers (engine v0.7.0): several saved profiles per user, OpenAI-compatible (OpenRouter, OpenAI, local) and Anthropic native, with presets; human session only.
+7. MCP (vasya-mcp 0.3.0): generic `*_provider_*` tools read and send through WhatsApp and email with the same scoped agent keys; engine v0.7.1 fixed missing scopes and the account allowlist on those routes.
+8. `provider` in SSE events done in v0.7.2 (it also fixed WhatsApp events never reaching SSE). GraphQL subscriptions stay Telegram-only.
+9. Settings UI: WhatsApp accounts, QR link and reader are in vasyaapp 0.12.0 (Settings > Messengers). Not yet: email accounts in the UI, enable/disable of providers, non-Telegram chats in the main chat list (chat ids there are numbers, provider chat ids are strings).
 
 ### Open questions for you
 
