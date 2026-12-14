@@ -2,6 +2,19 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.4.0] - 2026-12-14
+
+Pins: vasya-engine v0.8.0, vasyaapp v0.14.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3 (undefined), vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- **Email accounts form** in the app (vasyaapp 0.14.0): add any IMAP and SMTP mailbox, read and send. Not yet tried against a real mail server.
+- **Pin and archive chats** (vasyaapp 0.14.1), kept on the device, not synced with Telegram.
+
+### Changed
+
+- Landing 0.0.3: WhatsApp and Email are marked Beta instead of Planned, with three short points on WhatsApp, own-key translation and MCP.
+
 ## [0.3.0] - 2026-12-14
 
 Pins: vasya-engine v0.8.0, vasyaapp v0.13.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro 9ddd36b, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
