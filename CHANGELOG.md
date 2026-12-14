@@ -2,6 +2,14 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.3.0] - 2026-12-14
+
+Pins: vasya-engine v0.8.0, vasyaapp v0.13.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro 9ddd36b, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- **Message actions** (engine v0.8.0, vasyaapp v0.13.0): reply, edit, delete (up to 100 at once) and pin over REST, the desktop app and web build, and vasya-mcp 0.4.0. Two new agent-key scopes, `messages:edit` and `messages:delete`; old keys do not get them.
+
 ## [0.2.0] - 2026-12-14
 
 Pins: vasya-engine v0.7.2, vasyaapp v0.12.0 (engine v0.7.1), vasyaapp-native main f485594 (engine v0.7.2), vasya-landing-astro 9ddd36b, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
