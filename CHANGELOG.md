@@ -2,6 +2,19 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.8.0] - 2026-12-16
+
+Pins: vasya-engine v0.9.0, vasyaapp v0.18.0 (engine v0.9.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- vasya-engine 0.9.0: the personal WhatsApp sidecar downloads photos, videos, voice notes, documents and stickers and keeps them on its own disk; the server passes them to the app through `GET /api/v1/whatsapp/accounts/{acc}/messages/{msg}/media`. Provider messages carry an optional `media` field.
+- vasyaapp 0.18.0 shows those attachments in the one interface.
+
+### Fixed
+
+- vasya-engine 0.9.0: WhatsApp group names (the sidecar asks for the group list on connect).
+
 ## [0.7.0] - 2026-12-15
 
 Pins: vasya-engine v0.8.2, vasyaapp v0.17.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
