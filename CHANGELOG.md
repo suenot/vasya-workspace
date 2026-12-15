@@ -2,6 +2,14 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.5.0] - 2026-12-15
+
+Pins: vasya-engine v0.8.0, vasyaapp v0.15.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- **Local always-on web version** (`deploy/local`): vasya-server and the built VasyaApp web UI run as two launchd agents on this Mac, loopback only (API 127.0.0.1:8790, UI 127.0.0.1:8791, embedded auth with a generated token, CORS limited to the UI origin). State and generated keys live in ~/.vasya-web (mode 600/700). `install.sh` rebuilds the UI and swaps the binary after a release. Nothing is exposed beyond the machine.
+
 ## [0.4.1] - 2026-12-15
 
 Pins: vasya-engine v0.8.0, vasyaapp v0.15.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.

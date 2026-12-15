@@ -1,0 +1,14 @@
+#!/bin/bash
+# Runs vasya-server on loopback only. Secrets come from files, never from this script.
+set -euo pipefail
+HOME_DIR="$HOME/.vasya-web"
+set -a
+. "$HOME_DIR/env"
+# Telegram api_id / api_hash live in the app's .env (not printed or copied anywhere)
+[ -f "$HOME_DIR/telegram.env" ] && . "$HOME_DIR/telegram.env"
+set +a
+export AUTH_MODE=embedded
+export VASYA_BIND=127.0.0.1:8790
+export VASYA_DATA_DIR="$HOME_DIR/data"
+export VASYA_CORS_ORIGIN=http://127.0.0.1:8791
+exec "$HOME_DIR/bin/vasya-server"
