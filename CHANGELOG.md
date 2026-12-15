@@ -2,6 +2,14 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.5.2] - 2026-12-15
+
+Pins: vasya-engine v0.8.0, vasyaapp v0.15.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- **Personal WhatsApp number in the local web version**: a third launchd agent runs the whatsapp-personal sidecar on 127.0.0.1:8788, with a generated shared token with vasya-server. "Link a personal number" now returns a QR code instead of "sidecar not configured". The sidecar is an unofficial client: linking a number breaks WhatsApp's terms and can get it banned. The QR step was checked; no real number has been linked yet.
+
 ## [0.5.1] - 2026-12-15
 
 Pins: vasya-engine v0.8.0, vasyaapp v0.15.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.

@@ -5,13 +5,15 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WS="$(cd "$HERE/../.." && pwd)"
 H="$HOME/.vasya-web"
-mkdir -p "$H/bin" "$H/data" "$H/logs" "$HOME/Library/LaunchAgents"
-chmod 700 "$H" "$H/data"
+mkdir -p "$H/bin" "$H/data" "$H/logs" "$H/wa-personal" "$HOME/Library/LaunchAgents"
+chmod 700 "$H" "$H/data" "$H/wa-personal"
 
 if [ ! -f "$H/env" ]; then
   umask 077
   { echo "SESSION_MASTER_KEY=$(openssl rand -hex 32)"; echo "VASYA_LOCAL_TOKEN=$(openssl rand -hex 24)"; } > "$H/env"
 fi
+# shared secret between vasya-server and the WhatsApp personal sidecar
+grep -q '^VASYA_WA_PERSONAL_TOKEN=' "$H/env" || echo "VASYA_WA_PERSONAL_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
 chmod 600 "$H/env"
 # Telegram api_id/api_hash: reuse the desktop app's .env without reading it into any log
 if [ -f "$WS/vasyaapp/.env" ]; then
@@ -21,16 +23,23 @@ if [ -f "$WS/vasyaapp/.env" ]; then
 fi
 
 cp "$WS/vasya-engine/target/release/vasya-server" "$H/bin/vasya-server.new" && mv "$H/bin/vasya-server.new" "$H/bin/vasya-server"
-cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$H/bin/"
-chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh"
+WA="$WS/vasya-engine/sidecars/whatsapp-personal/target/release/vasya-whatsapp-personal"
+[ -x "$WA" ] && cp "$WA" "$H/bin/vasya-whatsapp-personal.new" && mv "$H/bin/vasya-whatsapp-personal.new" "$H/bin/vasya-whatsapp-personal"
+cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$HERE/run-wa.sh" "$H/bin/"
+chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh"
 
 ( cd "$WS/vasyaapp" && VITE_VASYA_API_URL=http://127.0.0.1:8790 npm run build )
 rm -rf "$H/www.new" && cp -R "$WS/vasyaapp/dist" "$H/www.new" && rm -rf "$H/www" && mv "$H/www.new" "$H/www"
 
-for l in com.suenot.vasya-server com.suenot.vasya-web; do
+for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-web; do
   sed "s#__HOME__#$HOME#g" "$HERE/$l.plist" > "$HOME/Library/LaunchAgents/$l.plist"
   launchctl bootout "gui/$(id -u)/$l" 2>/dev/null || true
-  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$l.plist"
+  # bootout is asynchronous: retry bootstrap until the old instance is really gone
+  for i in 1 2 3 4 5 6; do
+    sleep 2
+    launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$l.plist" 2>/dev/null && break
+    [ "$i" = 6 ] && { echo "bootstrap failed for $l" >&2; exit 1; }
+  done
   launchctl kickstart -k "gui/$(id -u)/$l"
 done
 echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  token: grep VASYA_LOCAL_TOKEN $H/env"
