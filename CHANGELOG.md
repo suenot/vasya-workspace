@@ -2,6 +2,15 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.9.0] - 2026-12-16
+
+Pins: vasya-engine v0.10.0, vasyaapp v0.19.0 (engine v0.10.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- vasya-engine 0.10.0: WhatsApp profile pictures. The personal sidecar fetches a contact's or group's picture (disk cache, one lookup at a time) and the server serves it at `GET /api/v1/whatsapp/accounts/{acc}/avatar/{jid}`. Group messages carry `sender_id` (the author's JID) next to the push name.
+- vasyaapp 0.19.0 shows the pictures in the chat list, the header and beside group members' messages; the new-chat menu no longer opens off-screen.
+
 ## [0.8.0] - 2026-12-16
 
 Pins: vasya-engine v0.9.0, vasyaapp v0.18.0 (engine v0.9.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
