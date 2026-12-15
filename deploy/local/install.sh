@@ -40,6 +40,7 @@ for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-w
     launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$l.plist" 2>/dev/null && break
     [ "$i" = 6 ] && { echo "bootstrap failed for $l" >&2; exit 1; }
   done
-  launchctl kickstart -k "gui/$(id -u)/$l"
+  # bootstrap already starts the job (RunAtLoad); "-k" here would kill that instance and race its successor for the port
+  launchctl kickstart "gui/$(id -u)/$l" 2>/dev/null || true
 done
 echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  token: grep VASYA_LOCAL_TOKEN $H/env"
