@@ -2,6 +2,15 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.9.2] - 2026-12-16
+
+Pins: vasya-engine v0.10.2, vasyaapp v0.19.2 (engine v0.10.2), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Added
+
+- vasya-engine 0.10.2: the linked number's own picture (`/avatar/me`) and author ids for old messages of two-person groups.
+- vasyaapp 0.19.2: the account circle shows the own picture.
+
 ## [0.9.1] - 2026-12-16
 
 Pins: vasya-engine v0.10.1, vasyaapp v0.19.1 (engine v0.10.1), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
