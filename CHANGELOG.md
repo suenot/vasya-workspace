@@ -2,6 +2,15 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.4.1] - 2026-12-15
+
+Pins: vasya-engine v0.8.0, vasyaapp v0.15.0 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Changed
+
+- vasyaapp 0.14.2: the "+" next to the account circles now asks which network to add (Telegram, WhatsApp, Email) instead of opening Telegram sign-in.
+- vasyaapp 0.15.0: the chat list panel can be resized by dragging its edge.
+
 ## [0.4.0] - 2026-12-14
 
 Pins: vasya-engine v0.8.0, vasyaapp v0.14.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3 (undefined), vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
