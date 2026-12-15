@@ -2,6 +2,14 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.5.3] - 2026-12-15
+
+Pins: vasya-engine v0.8.1, vasyaapp v0.15.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+
+### Changed
+
+- vasya-engine 0.8.1: the personal WhatsApp sidecar is listed on the phone as a Firefox browser on Mac OS instead of the library default "rust". Label only: the number can still be banned. Takes effect when the number is linked again.
+
 ## [0.5.2] - 2026-12-15
 
 Pins: vasya-engine v0.8.0, vasyaapp v0.15.1 (engine v0.8.0), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
