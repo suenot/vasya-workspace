@@ -2,6 +2,14 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.20.0] - 2026-12-17
+
+### Added
+- Every part says its version: the Settings sidebar shows "Vasyapp 0.29.0" and, in the web version, the server build; `GET /api/v1/health` returns `{status, service, version}` and vasya-server logs its version at start; vasya-mcp 0.4.1 reports the version from its manifest. Pins vasyaapp v0.29.0 and vasya-engine v0.13.3 (vasya-server 0.2.3).
+
+### Fixed
+- The local install builds vasya-server from the pinned engine before copying it, so an update no longer installs a stale binary.
+
 ## [0.19.0] - 2026-12-16
 
 ### Added
