@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.18.1] - 2026-12-16
+
+### Fixed
+- Folder tabs fit the sidebar in every language; hidden tabs are shown by a faded edge and scroll with the mouse wheel: pins vasyaapp v0.27.2. Other pins as in 0.18.0.
+
 ## [0.18.0] - 2026-12-16
 
 ### Added
