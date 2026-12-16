@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.20.1] - 2026-12-17
+
+### Fixed
+- The web client no longer gets a cross-origin warning in Firefox on every API call: the server's CORS preflight lists the requested headers (Authorization included) instead of `*`. Pins vasya-engine v0.13.4 (vasya-server 0.2.4). Other pins as in 0.20.0.
+
 ## [0.20.0] - 2026-12-17
 
 ### Added
