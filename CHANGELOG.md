@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.20.2] - 2026-12-17
+
+### Fixed
+- A reload opens the account that was open, not the add-account screen: an add left unfinished no longer looks like a sign-out. The web version stops logging an STT settings error on every load. Pins vasyaapp v0.29.1. Other pins as in 0.20.1.
+
 ## [0.20.1] - 2026-12-17
 
 ### Fixed
