@@ -14,8 +14,11 @@ Bun.serve({
     const target = join(root, rel);
     if (!target.startsWith(root)) return new Response('forbidden', { status: 403 });
     const file = Bun.file(target);
-    if (rel !== '/' && (await file.exists())) return new Response(file);
-    return new Response(Bun.file(join(root, 'index.html')));
+    // Hashed assets never change; the page itself must be fetched fresh or a new build is not seen.
+    if (rel !== '/' && (await file.exists())) {
+      return new Response(file, { headers: { 'cache-control': rel.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache' } });
+    }
+    return new Response(Bun.file(join(root, 'index.html')), { headers: { 'cache-control': 'no-cache' } });
   },
 });
 console.log(`vasyaapp web on http://127.0.0.1:${port} serving ${root}`);
