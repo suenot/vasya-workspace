@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.17.1] - 2026-12-16
+
+### Fixed
+- Voice notes sent and played as voice notes; account switch shows the right chats at once and no longer hits Telegram FLOOD_WAIT: pins vasyaapp v0.26.2 and vasya-engine v0.13.1 (vasya-server 0.2.1, WhatsApp sidecar 0.6.1). Other pins as in 0.17.0.
+
 ## [0.17.0] - 2026-12-16
 
 ### Fixed
@@ -10,7 +15,7 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 ## [0.16.0] - 2026-12-16
 
 ### Added
-- Skeleton loading states and account switch that hides old data: pins vasyaapp v0.26.0. Other pins as in 0.15.0.
+- Skeleton loading states and account switch that hides old data: pins vasyaapp v0.25.0. Other pins as in 0.15.0.
 
 ## [0.15.0] - 2026-12-16
 
