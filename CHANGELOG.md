@@ -2,30 +2,35 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.16.0] - 2026-12-16
+
+### Added
+- Skeleton loading states and account switch that hides old data: pins vasyaapp v0.25.0. Other pins as in 0.15.0.
+
 ## [0.15.0] - 2026-12-16
 
 ### Added
-- Email account presets (Gmail, Outlook, Yahoo, iCloud, Yandex, Mail.ru and more): pins vasyaapp v0.24.0. Other pins as in 0.14.0.
+- Email account presets (Gmail, Outlook, Yahoo, iCloud, Yandex, Mail.ru and more): pins vasyaapp v0.25.0. Other pins as in 0.14.0.
 
 ## [0.14.0] - 2026-12-16
 
 ### Added
-- Auto theme by account and coloured account rings: pins vasyaapp v0.24.0. Other pins as in 0.13.0.
+- Auto theme by account and coloured account rings: pins vasyaapp v0.25.0. Other pins as in 0.13.0.
 
 ## [0.13.0] - 2026-12-16
 
 ### Added
-- Unread counters for WhatsApp chats: pins vasya-engine v0.13.0 (sidecar 0.6.0) and vasyaapp v0.24.0. The local web page is now served with `Cache-Control: no-cache` for index.html, so a new build shows up on reload. Other pins as in 0.12.0.
+- Unread counters for WhatsApp chats: pins vasya-engine v0.13.0 (sidecar 0.6.0) and vasyaapp v0.25.0. The local web page is now served with `Cache-Control: no-cache` for index.html, so a new build shows up on reload. Other pins as in 0.12.0.
 
 ## [0.12.0] - 2026-12-16
 
 ### Added
-- Chat list like the original messengers (time, "You:", live order and preview for own messages): pins vasya-engine v0.13.0 (sidecar 0.5.1) and vasyaapp v0.24.0. Other pins as in 0.11.0.
+- Chat list like the original messengers (time, "You:", live order and preview for own messages): pins vasya-engine v0.13.0 (sidecar 0.5.1) and vasyaapp v0.25.0. Other pins as in 0.11.0.
 
 ## [0.11.0] - 2026-12-16
 
 ### Added
-- Editing messages by arrow keys and editing in WhatsApp chats: pins vasya-engine v0.13.0 (sidecar 0.5.0) and vasyaapp v0.24.0. Other pins as in 0.10.3.
+- Editing messages by arrow keys and editing in WhatsApp chats: pins vasya-engine v0.13.0 (sidecar 0.5.0) and vasyaapp v0.25.0. Other pins as in 0.10.3.
 
 ## [0.10.3] - 2026-12-16
 
@@ -34,7 +39,7 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [0.10.2] - 2026-12-16
 
-Pins: vasya-engine v0.13.0, vasyaapp v0.24.0 (engine v0.11.1), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+Pins: vasya-engine v0.13.0, vasyaapp v0.25.0 (engine v0.11.1), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
 
 ### Fixed
 
@@ -42,7 +47,7 @@ Pins: vasya-engine v0.13.0, vasyaapp v0.24.0 (engine v0.11.1), vasyaapp-native f
 
 ## [0.10.1] - 2026-12-16
 
-Pins: vasya-engine v0.11.1, vasyaapp v0.24.0 (engine v0.11.1), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
+Pins: vasya-engine v0.11.1, vasyaapp v0.25.0 (engine v0.11.1), vasyaapp-native f485594 (engine v0.7.2), vasya-landing-astro v0.0.3, vasya-landing b9ae5f7, vasya-backend ca60a4c, sdvg-vasyapp 822c9eb.
 
 ### Fixed
 
