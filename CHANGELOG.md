@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.17.2] - 2026-12-16
+
+### Fixed
+- Local install builds the vasya-mcp server too, so an MCP client no longer fails to start after a clean checkout (missing `@modelcontextprotocol/sdk`). Pins as in 0.17.1.
+
 ## [0.17.1] - 2026-12-16
 
 ### Fixed

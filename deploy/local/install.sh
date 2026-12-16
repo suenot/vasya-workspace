@@ -31,6 +31,9 @@ chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh"
 ( cd "$WS/vasyaapp" && VITE_VASYA_API_URL=http://127.0.0.1:8790 npm run build )
 rm -rf "$H/www.new" && cp -R "$WS/vasyaapp/dist" "$H/www.new" && rm -rf "$H/www" && mv "$H/www.new" "$H/www"
 
+# MCP server for Claude Code and other MCP clients: its dist/ and node_modules/ are not in git
+( cd "$WS/vasyaapp/src-tauri/vasya-mcp" && npm ci --no-audit --no-fund && npm run build )
+
 for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-web; do
   sed "s#__HOME__#$HOME#g" "$HERE/$l.plist" > "$HOME/Library/LaunchAgents/$l.plist"
   launchctl bootout "gui/$(id -u)/$l" 2>/dev/null || true
