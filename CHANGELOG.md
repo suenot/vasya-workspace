@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.19.0] - 2026-12-16
+
+### Added
+- Settings > Accounts: one page with every account of every network (Telegram, WhatsApp, email), grouped by network, with open, add and remove. One network catalog drives the add picker, this page and the account menu, so social networks plug in at one place. It replaces Settings > Messengers; the account menu no longer uses the Telegram sign-out for WhatsApp and email accounts: pins vasyaapp v0.28.0. Other pins as in 0.18.1.
+
 ## [0.18.1] - 2026-12-16
 
 ### Fixed
