@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.17.3] - 2026-12-16
+
+### Fixed
+- Folders and tabs are kept per account and saved again ("Failed to save tabs" is gone); the server refuses placeholder account ids such as "None" and drops the one that was stored: pins vasyaapp v0.26.3 and vasya-engine v0.13.2 (vasya-server 0.2.2). Other pins as in 0.17.1.
+
 ## [0.17.2] - 2026-12-16
 
 ### Fixed
