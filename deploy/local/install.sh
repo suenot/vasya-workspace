@@ -22,6 +22,8 @@ if [ -f "$WS/vasyaapp/.env" ]; then
   chmod 600 "$H/telegram.env"
 fi
 
+# build the server from the pinned engine, so a stale binary is never installed
+( cd "$WS/vasya-engine" && cargo build --release -p vasya-server )
 cp "$WS/vasya-engine/target/release/vasya-server" "$H/bin/vasya-server.new" && mv "$H/bin/vasya-server.new" "$H/bin/vasya-server"
 WA="$WS/vasya-engine/sidecars/whatsapp-personal/target/release/vasya-whatsapp-personal"
 [ -x "$WA" ] && cp "$WA" "$H/bin/vasya-whatsapp-personal.new" && mv "$H/bin/vasya-whatsapp-personal.new" "$H/bin/vasya-whatsapp-personal"
