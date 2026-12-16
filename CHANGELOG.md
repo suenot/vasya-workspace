@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.18.0] - 2026-12-16
+
+### Added
+- The interface speaks 32 languages (Chinese, Japanese, Ukrainian, Polish, the main European languages, Arabic, Hebrew and Persian with right-to-left layout, and more), picks the system language on first launch, and the speech-to-text and translation pickers offer the same list; menus, attachment labels and notifications are translated too: pins vasyaapp v0.27.1. Other pins as in 0.17.3.
+
 ## [0.17.3] - 2026-12-16
 
 ### Fixed
