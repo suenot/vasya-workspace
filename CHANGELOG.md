@@ -2,6 +2,16 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.21.0] - 2026-12-17
+
+### Added
+- Chats and messages survive a server restart: vasya-engine keeps the chat list, recently read message pages and a change log (seq) in `data_dir/store.db` (new crate vasya-store, SQLite, rows sealed with ChaCha20-Poly1305 under a key derived from the session master key). After a restart the chat list comes from disk instead of a full dialog listing. GraphQL gets `query sync(since, epoch)` and `subscription changes(since, epoch)`, so a client keeps one cursor and never reloads a whole list after a reconnect. Pins vasya-engine v0.14.3 (vasya-server 0.3.3), which also fixes read marks in supergroups.
+
+### Changed
+- Vasya 1.0: the interface is rewritten from React 19 to SolidJS 2 and looks like 0.29.1. The web app keeps chats and the newest 200 messages per chat in IndexedDB, paints from that copy at start and follows the change feed over one WebSocket; logging out of an account drops its copy. The desktop window keeps the 0.29 data path. Pins vasyaapp v1.0.1.
+- The native apps build against the same engine: pins vasyaapp-native v0.11.0 (engine v0.14.3, was v0.7.2).
+- The local install builds the UI with Bun (`bun install --frozen-lockfile`, `bun run build`); vasyaapp has no npm lockfile any more.
+
 ## [0.20.2] - 2026-12-17
 
 ### Fixed
