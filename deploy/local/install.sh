@@ -30,7 +30,7 @@ WA="$WS/vasya-engine/sidecars/whatsapp-personal/target/release/vasya-whatsapp-pe
 cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$HERE/run-wa.sh" "$H/bin/"
 chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh"
 
-( cd "$WS/vasyaapp" && VITE_VASYA_API_URL=http://127.0.0.1:8790 npm run build )
+( cd "$WS/vasyaapp" && bun install --frozen-lockfile && VITE_VASYA_API_URL=http://127.0.0.1:8790 bun run build )
 rm -rf "$H/www.new" && cp -R "$WS/vasyaapp/dist" "$H/www.new" && rm -rf "$H/www" && mv "$H/www.new" "$H/www"
 
 # MCP server for Claude Code and other MCP clients: its dist/ and node_modules/ are not in git
