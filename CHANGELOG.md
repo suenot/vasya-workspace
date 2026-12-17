@@ -2,6 +2,11 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.22.0] - 2026-12-17
+
+### Added
+- The web app's address follows the open account, chat and forum topic: `/a/<account>/c/<chat>/t/<topic>` with opaque account ids. Reload, back and forward, and a copied link land in the same chat; the web host must serve `index.html` for these paths (the local install already does). On the desktop, a notification from another account now opens its chat instead of closing it on the account switch. Pins vasyaapp v1.1.0. Other pins as in 0.21.1: vasya-engine v0.14.4, vasyaapp-native v0.11.1.
+
 ## [0.21.1] - 2026-12-17
 
 ### Fixed
