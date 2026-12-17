@@ -36,7 +36,14 @@ rm -rf "$H/www.new" && cp -R "$WS/vasyaapp/dist" "$H/www.new" && rm -rf "$H/www"
 # MCP server for Claude Code and other MCP clients: its dist/ and node_modules/ are not in git
 ( cd "$WS/vasyaapp/src-tauri/vasya-mcp" && npm ci --no-audit --no-fund && npm run build )
 
-for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-web; do
+# vasya-agent (agent dock host): a copy of the pinned checkout, so editing the workspace never changes the running service
+mkdir -p "$H/agent.new" && rm -rf "$H/agent.new"
+rsync -a --exclude .git --exclude node_modules "$WS/vasya-agent/" "$H/agent.new/"
+( cd "$H/agent.new" && bun install --frozen-lockfile --production )
+rm -rf "$H/agent" && mv "$H/agent.new" "$H/agent"
+sed "s#__WS__#$WS#g" "$HERE/run-agent.sh" > "$H/bin/run-agent.sh" && chmod +x "$H/bin/run-agent.sh"
+
+for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-web com.suenot.vasya-agent; do
   sed "s#__HOME__#$HOME#g" "$HERE/$l.plist" > "$HOME/Library/LaunchAgents/$l.plist"
   launchctl bootout "gui/$(id -u)/$l" 2>/dev/null || true
   # bootout is asynchronous: retry bootstrap until the old instance is really gone
@@ -48,4 +55,4 @@ for l in com.suenot.vasya-wa-personal com.suenot.vasya-server com.suenot.vasya-w
   # bootstrap already starts the job (RunAtLoad); "-k" here would kill that instance and race its successor for the port
   launchctl kickstart "gui/$(id -u)/$l" 2>/dev/null || true
 done
-echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  token: grep VASYA_LOCAL_TOKEN $H/env"
+echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  agent: http://127.0.0.1:8792  token: grep VASYA_LOCAL_TOKEN $H/env"

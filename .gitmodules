@@ -19,3 +19,6 @@
 [submodule "vasya-engine"]
 	path = vasya-engine
 	url = git@github.com:suenot/vasya-engine.git
+[submodule "vasya-agent"]
+	path = vasya-agent
+	url = git@github.com:suenot/vasya-agent.git

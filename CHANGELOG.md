@@ -2,6 +2,15 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.23.0] - 2026-12-17
+
+### Added
+- **Agent dock.** VasyaApp (web) gets a resizable right-hand panel with the owner's own Claude Code or Codex in a terminal. The agent sees the open account, chat and forum topic, can open a chat or switch the account in the window, and reads chats through the vasya MCP tools; a send asks the owner first. Design and API: `docs/agent-dock.md`. Pins vasyaapp v1.2.0.
+- **New component vasya-agent** (Bun, loopback 127.0.0.1:8792): hosts the dock's terminal sessions, carries the screen focus and UI commands between the page and the agent, serves the `vasya-ui` MCP server and gives each session its own short-lived agent key. Pins vasya-agent v0.1.0.
+- The local install runs it as the third launchd agent `com.suenot.vasya-agent` (from a copy of the pinned checkout in `~/.vasya-web/agent`, with vasya-mcp from the pinned vasyaapp).
+
+Other pins as in 0.22.0: vasya-engine v0.14.4, vasyaapp-native v0.11.1.
+
 ## [0.22.0] - 2026-12-17
 
 ### Added
