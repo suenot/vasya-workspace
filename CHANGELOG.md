@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-18
+
+### Changed
+- The local web UI signs in by itself: `serve-web.ts` hands the API address and token to its own page (`GET /local-config`, same origin and loopback host only), and `run-web.sh` gives it only `VASYA_LOCAL_TOKEN` from the env file. The API keeps its token. Pins vasyaapp v1.4.0.
+
 ## [0.25.1] - 2026-12-18
 
 ### Fixed
