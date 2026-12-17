@@ -2,6 +2,12 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.21.1] - 2026-12-17
+
+### Fixed
+- vasya-server no longer aborts when the Telegram connection drops with a request in flight. grammers-mtsender 0.8.1 turned a read error into an invocation error through two `From` impls that called each other and overflowed the stack; vasya-engine now vendors a fixed copy, and each consumer repeats its `[patch.crates-io]` line. Pins vasya-engine v0.14.4 (vasya-server 0.3.4) and vasyaapp-native v0.11.1.
+- In-chat search finds messages in WhatsApp and email chats and in Telegram accounts that are offline on the server: the web app searches its own copy of the messages and merges in the server hits. Pins vasyaapp v1.0.2 (plus a test-only fix of the parity probe), whose desktop build also runs engine v0.14.4.
+
 ## [0.21.0] - 2026-12-17
 
 ### Added

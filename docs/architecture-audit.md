@@ -2,6 +2,11 @@
 
 Date: 2026-11-08. Read-only audit of the workspace submodules.
 
+> Status 2026-12-17: this is a snapshot of 2026-11-08. Since then the engine and
+> server moved out of the app into the `vasya-engine` repo, which vasyaapp and
+> vasyaapp-native both pin by tag, and the UI is SolidJS 2 since vasyaapp 1.0
+> (React 19 before). The current layout is in the README and the CHANGELOG.
+
 ## What exists
 
 | Layer | Where | Role |
