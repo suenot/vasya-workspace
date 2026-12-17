@@ -2,6 +2,13 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [Unreleased]
+
+## [0.25.0] - 2026-12-17
+
+### Added
+- The dock uses the recipient's local language for first client messages and remembers stated language preferences by phone number. It shows the recipient and text and waits for `отправь` before sending. Pins vasya-agent v0.2.0.
+
 ## [0.24.0] - 2026-12-17
 
 ### Added

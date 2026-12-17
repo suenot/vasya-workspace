@@ -51,6 +51,7 @@ Session routes (`Authorization: Bearer <session token>`, minted per session, giv
 - Claude Code flags: `--strict-mcp-config --mcp-config <session>/mcp.json` (servers `vasya` and `vasya-ui`), `--settings <session>/settings.json` (a UserPromptSubmit hook adds one `[Vasya screen]` line), `--append-system-prompt` (the dock rules), `--allowedTools` (read-only tools and the UI tools run without a prompt; send, edit, forward and delete still ask).
 - Agent key per session: scopes `accounts:read chats:read messages:read messages:send folders:read`, TTL 12 h, revoked when the session ends.
 - Files: `~/.vasya-agent/sessions/<id>/` (700), configs 600, removed when the session is closed.
+- For first client messages, use the recipient's local language and end by asking in Russian which language is convenient. Explicit preferences are kept in `~/.vasya-agent/work/client-languages.txt` (600) by international phone number. The owner reviews the exact recipient and text and replies `отправь` to confirm a send.
 
 ## Guards (threat: another web page in the owner's browser, another local user)
 
