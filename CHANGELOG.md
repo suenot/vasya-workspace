@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.25.1] - 2026-12-18
+
+### Fixed
+- Pictures and files reach WhatsApp groups again: the personal WhatsApp sidecar pins whatsapp-rust main until the upstream 0.8.1 release with the group-send 400 fix. Pins vasya-engine v0.14.5 (vasya-whatsapp-personal 0.6.2).
+
 ## [0.25.0] - 2026-12-17
 
 ### Added
