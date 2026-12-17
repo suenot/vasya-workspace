@@ -4,7 +4,7 @@ Status: shipped 2026-12-17 in workspace 0.23.0 (vasyaapp v1.2.0, vasya-agent v0.
 
 ## What the owner gets
 
-- A right-hand column in VasyaApp (web) with a terminal running their own Claude Code or Codex, signed in with their own subscription. Resizable (drag, arrow keys, double-click resets), toggled with the sidebar `>_` button or Ctrl+`, width and open state remembered.
+- A right-hand column in VasyaApp (web) with a terminal running their own Claude Code or Codex, signed in with their own subscription. Resizable (drag, arrow keys, double-click resets), opened from the tab on the right edge or with Ctrl+`, width and open state remembered.
 - The agent knows what is on the screen: the account, the chat and the forum topic. "Ответь ему", "о чем этот чат" need no explanation.
 - The agent can drive the app: open a chat or topic, switch the account. The app follows at once.
 - The agent can work with Vasya without the UI: read, search and send through the existing vasya-mcp tools.

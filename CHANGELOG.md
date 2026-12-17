@@ -2,6 +2,16 @@
 
 Architecture changes of the Vasya workspace, newest first (Keep a Changelog, SemVer). A component's version is its submodule pointer; each release lists the versions it pins.
 
+## [0.24.0] - 2026-12-17
+
+### Added
+- **Translate on request.** VasyaApp 1.3.0: right-click a message to translate it into the app language, English or the contact's language (guessed from the phone's country code); hold Enter or the send button for 1.5 s to send as typed or translated into one of the three. It uses the translation provider already in the server (Settings → Translation; Anthropic with the owner's own key, encrypted on the server, never in a build or a repository). Pins vasyaapp v1.3.0.
+
+### Changed
+- The agent dock opens from a tab on the right edge of the window instead of a sidebar button; `docs/agent-dock.md` and the vasya-agent README say so. Pins vasya-agent at the docs commit after v0.1.0.
+
+Other pins as in 0.23.0: vasya-engine v0.14.4, vasyaapp-native v0.11.1.
+
 ## [0.23.0] - 2026-12-17
 
 ### Added
