@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.34.1] - 2026-12-19
+
+### Fixed
+- **VasyaApp fits the window at any interface scale.** At 125% the right edge (agent tab) and the bottom of the rail (QR and settings) were cut off. Spellcheck is off again in the message box, search and settings fields, and photos in the viewers can no longer be dragged out. Pins vasyaapp v1.15.1; other pins as in 0.34.0.
+
 ## [0.34.0] - 2026-12-19
 
 ### Changed
