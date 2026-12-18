@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-19
+
+### Added
+- **WhatsApp QR code in VasyaApp.** "My QR code" on a WhatsApp account shows a QR of `https://wa.me/<number>` that opens a WhatsApp chat with the owner; before, it asked for a Telegram username. The engine now reports a linked account's own number in the pairing state (`phone`, while connected). Pins vasya-engine v0.15.0 (vasya-server 0.4.0, vasya-whatsapp-personal 0.7.0) and vasyaapp v1.14.0; other pins as in 0.32.0.
+
 ## [0.32.0] - 2026-12-19
 
 ### Added
