@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-19
+
+### Added
+- **Account folders in VasyaApp.** Accounts in the left rail can be grouped into folders, like apps on a phone home screen: drop one account onto another. A closed folder is one tile with small avatars, and it opens downward in the same column. Accounts and folders reorder by drag and drop, and folders get a name and a color. The layout is stored per device. Pins vasyaapp v1.13.0; other pins as in 0.31.0.
+
 ## [0.31.0] - 2026-12-19
 
 ### Changed
@@ -12,7 +17,7 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 ## [0.30.0] - 2026-12-18
 
 ### Added
-- **Extensions for VasyaApp.** The client loads optional extensions from the instance (`/extensions/index.json`): slots in the chat info panel, a collapsible banner under the chat header, and chat names (a label for a chat from the extension's own data). The owner's instance uses it for a partner card from the Avanroad base; the extension and its loopback backend live in the instance, not in these repos. Pins vasyaapp v1.11.0 (phone number shown with a right-click copy / hide menu in 1.8.x, extension host 1.9.0, banner slot 1.10.0, chat names 1.11.0).
+- **Extensions for VasyaApp.** The client loads optional extensions from the instance (`/extensions/index.json`): slots in the chat info panel, a collapsible banner under the chat header, and chat names (a label for a chat from the extension's own data). The owner's instance uses it for a partner card from the owner's own partner base; the extension and its loopback backend live in the instance, not in these repos. Pins vasyaapp v1.11.0 (phone number shown with a right-click copy / hide menu in 1.8.x, extension host 1.9.0, banner slot 1.10.0, chat names 1.11.0).
 - **Phone numbers for hidden-id WhatsApp chats.** The personal WhatsApp sidecar learns the number behind a hidden id and the engine titles such chats "+<digits>" while they have no name. Pins vasya-engine v0.14.7 (vasya-server 0.3.6, vasya-whatsapp-personal 0.6.4).
 
 ### Changed
