@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-19
+
+### Changed
+- **VasyaApp looks and works like Telegram.** Accounts sit in a narrow icon rail on the left with folders, the QR code and Settings; the chat list header is a search field. Chat info opens beside the chat from the chat name and can be resized like the sidebar. The info panel shows each fact once, in cards that extensions can reuse. All text fields share one style. Pins vasyaapp v1.12.0; other pins as in 0.30.0.
+
 ## [0.30.0] - 2026-12-18
 
 ### Added
