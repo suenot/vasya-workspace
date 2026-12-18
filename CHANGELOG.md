@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-18
+
+### Added
+- Delete messages in personal WhatsApp chats: your own messages are revoked for everyone, others' are removed only from the local history. Pins vasya-engine v0.14.6 (vasya-server 0.3.5, vasya-whatsapp-personal 0.6.3) and vasyaapp v1.5.0.
+
 ## [0.26.0] - 2026-12-18
 
 ### Changed
