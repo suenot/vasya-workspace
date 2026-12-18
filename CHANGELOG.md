@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-18
+
+### Added
+- "View profile" in the right-click menu of a chat in VasyaApp. Pins vasyaapp v1.7.0; other pins as in 0.28.0.
+
 ## [0.28.0] - 2026-12-18
 
 ### Added
