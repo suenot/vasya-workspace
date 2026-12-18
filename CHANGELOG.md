@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-18
+
+### Added
+- **Owner control over the agent dock.** Settings > AI agents in VasyaApp: Claude Code and Codex on or off, read only or read and send, all accounts or a chosen few, the session key lifetime, and the list of active agent keys with revoke and a permanent key that is shown once. vasya-agent keeps the policy in `~/.vasya-agent/policy.json` and gives every new session a key that matches it. Pins vasya-agent v0.3.0 and vasyaapp v1.6.0; other pins as in 0.27.1.
+
 ## [0.27.1] - 2026-12-18
 
 ### Fixed
