@@ -35,6 +35,7 @@ Browser routes (exact Origin from `VASYA_AGENT_ORIGINS`, loopback Host, `Authori
 | `DELETE /api/v1/terminal/sessions/:id` | SIGHUP, SIGKILL after 3 s; revokes the session's agent key |
 | `POST /api/v1/terminal/tickets` | a single-use ticket (30 s) for the socket |
 | WS `/terminal` | first frame `{op: "auth", ticket}` within 2 s; replay of the last output, then live bytes; JSON control `resize`, `exit`; one viewer per session |
+| `GET /api/v1/policy`, `PUT /api/v1/policy` | the owner's access policy `{presets: {claude, codex}, level: read or send, accountIds: list or null, ttlHours}`, kept in `~/.vasya-agent/policy.json` (600). A change that narrows the rules closes the live sessions it breaks. VasyaApp edits it in Settings > AI agents (vasyaapp 1.6.0) |
 | `PUT /api/v1/focus` | the app's focus: account, provider, chat (number and provider id), topic, titles, visible |
 | `GET /api/v1/ui/stream` | SSE: UI commands for the app to follow |
 
@@ -49,7 +50,7 @@ Session routes (`Authorization: Bearer <session token>`, minted per session, giv
 
 - Started through the owner's login shell (`$SHELL -l -i -c 'exec "$0" "$@"'`), so PATH and sign-ins are theirs. Working dir `~/.vasya-agent/work`, used only by the dock, so `--continue` resumes the last dock conversation.
 - Claude Code flags: `--strict-mcp-config --mcp-config <session>/mcp.json` (servers `vasya` and `vasya-ui`), `--settings <session>/settings.json` (a UserPromptSubmit hook adds one `[Vasya screen]` line), `--append-system-prompt` (the dock rules), `--allowedTools` (read-only tools and the UI tools run without a prompt; send, edit, forward and delete still ask).
-- Agent key per session: scopes `accounts:read chats:read messages:read messages:send folders:read`, TTL 12 h, revoked when the session ends.
+- Agent key per session: by default scopes `accounts:read chats:read messages:read messages:send folders:read`, TTL 12 h, every account; the owner's policy (below) can drop `messages:send`, limit the accounts and set the TTL. Revoked when the session ends.
 - Files: `~/.vasya-agent/sessions/<id>/` (700), configs 600, removed when the session is closed.
 - For first client messages, use the recipient's local language and end by asking in Russian which language is convenient. Explicit preferences are kept in `~/.vasya-agent/work/client-languages.txt` (600) by international phone number. The owner reviews the exact recipient and text and replies `отправь` to confirm a send.
 
