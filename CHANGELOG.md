@@ -4,6 +4,15 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-18
+
+### Added
+- **Extensions for VasyaApp.** The client loads optional extensions from the instance (`/extensions/index.json`): slots in the chat info panel, a collapsible banner under the chat header, and chat names (a label for a chat from the extension's own data). The owner's instance uses it for a partner card from the Avanroad base; the extension and its loopback backend live in the instance, not in these repos. Pins vasyaapp v1.11.0 (phone number shown with a right-click copy / hide menu in 1.8.x, extension host 1.9.0, banner slot 1.10.0, chat names 1.11.0).
+- **Phone numbers for hidden-id WhatsApp chats.** The personal WhatsApp sidecar learns the number behind a hidden id and the engine titles such chats "+<digits>" while they have no name. Pins vasya-engine v0.14.7 (vasya-server 0.3.6, vasya-whatsapp-personal 0.6.4).
+
+### Changed
+- Pins vasya-agent v0.3.2 (the dock loads the owner's own MCP servers and knows where the code and the instance live).
+
 ## [0.29.0] - 2026-12-18
 
 ### Added
