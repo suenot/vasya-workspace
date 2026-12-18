@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-19
+
+### Changed
+- **Adding an account in VasyaApp no longer leaves the app.** The plus in the rail opens a small menu (Telegram, WhatsApp, Email); Telegram sign-in is a dialog over the chats, WhatsApp and Email open their form in Settings. Folders show their names in the rail, and a new folder asks for one at once. Pins vasyaapp v1.15.0; other pins as in 0.33.0.
+
 ## [0.33.0] - 2026-12-19
 
 ### Added
