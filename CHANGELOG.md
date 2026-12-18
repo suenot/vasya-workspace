@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-19
+
+### Changed
+- **The site describes the 1.x app.** www.vasya.app has a new headline ("All your messengers in one quiet window"), feature cards and OG image; the hero demo is the account rail with a Work folder, and each account opens its own chat list. Release, changelog and source links point to the vasyaapp repository. Two promises the downloads do not keep (favorites-only notifications, local Whisper by default) are gone, and the privacy and terms pages match. Pins vasya-landing-astro v0.1.0; other pins as in 0.34.1.
+
 ## [0.34.1] - 2026-12-19
 
 ### Fixed
