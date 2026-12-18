@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-18
+
+### Fixed
+- vasyaapp 1.5.0 could not be built (`src-tauri/Cargo.lock` was left at 1.4.0 and the version check stopped the build). Pins vasyaapp v1.5.1; other pins as in 0.27.0.
+
 ## [0.27.0] - 2026-12-18
 
 ### Added
