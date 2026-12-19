@@ -22,3 +22,5 @@ git clone --recurse-submodules git@github.com:suenot/vasya-workspace.git
 ```
 
 Private submodules fail to clone without access; that is expected.
+
+To run the web version on your own Mac, see [deploy/local](deploy/local/README.md). There is no hosted web service.

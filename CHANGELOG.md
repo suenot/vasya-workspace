@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.36.1] - 2026-12-19
+
+### Fixed
+- **The site no longer says the web version is coming soon.** It works, but there is no hosted service, so the Web card on www.vasya.app now has "Run it yourself (macOS)", which opens the guide in `deploy/local`. The badge on the card for your system is translated on the Russian page. Pins vasya-landing-astro v0.2.1; other pins as in 0.36.0.
+- **`deploy/local` has an install section a newcomer can follow:** what to install, how to clone the three public submodules over HTTPS without a GitHub SSH key (two other submodules are private), where the Telegram `api_id` and `api_hash` go, the install command, the URL to open and how to update. A clean clone made this way builds vasya-server and the web UI. The workspace README links to it.
+
 ## [0.36.0] - 2026-12-19
 
 ### Changed

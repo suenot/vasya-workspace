@@ -1,4 +1,39 @@
-# Local always-on web version
+# Run the VasyaApp web version on your Mac
+
+There is no hosted VasyaApp web service. The web version runs on your own computer: the page, the API (vasya-server) and the agent dock host listen on 127.0.0.1 only, start with macOS and keep your sessions on your disk.
+
+## Install
+
+You need macOS, git, [Rust](https://rustup.rs) (cargo), [Bun](https://bun.sh) and Node.js with npm. To sign in to Telegram you also need your own `api_id` and `api_hash` from https://my.telegram.org (API development tools).
+
+```bash
+git clone https://github.com/suenot/vasya-workspace.git
+cd vasya-workspace
+# only the three public parts the web version needs; HTTPS works without a GitHub SSH key
+git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init vasya-engine vasyaapp vasya-agent
+```
+
+Put your Telegram keys into `vasyaapp/.env` (the file stays on your Mac and is not in git):
+
+```
+TELEGRAM_API_ID=<your api_id>
+TELEGRAM_API_HASH=<your api_hash>
+```
+
+Then build and start everything:
+
+```bash
+bash deploy/local/install.sh
+open http://127.0.0.1:8791
+```
+
+The first build of vasya-server takes several minutes. The page connects to the API by itself; sign in to Telegram inside it.
+
+To update after a release: `git pull`, run the same `submodule update` command again, then `bash deploy/local/install.sh`.
+
+The installer uses launchd, so it works on macOS only. On Linux the `run-*.sh` scripts and `serve-web.ts` in this folder show what to start, but there is no installer for them yet.
+
+## How it runs
 
 VasyaApp web UI, vasya-server and vasya-agent as launchd agents, loopback only.
 
