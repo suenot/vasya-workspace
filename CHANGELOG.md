@@ -4,6 +4,9 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+### Changed
+- Pins vasyaapp at `8a8ab23` (still v1.15.3 code): its README, translation, API and Android docs now describe the current app (suenot/vasyaapp#77). Docs only, no release.
+
 ## [0.37.1] - 2026-12-19
 
 ### Fixed
