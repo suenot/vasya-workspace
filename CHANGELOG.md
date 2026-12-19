@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.37.1] - 2026-12-19
+
+### Fixed
+- **Your own extensions survive an update of the local web version.** `deploy/local/serve-web.ts` served only the built UI, so an instance that added extensions had to patch the installed copy, and the next `install.sh` overwrote it: the extensions vanished from the UI without a word. The local web server now serves `~/.vasya-web/extensions` at `/extensions/` (browser files only: no `.ts`, no `.json` but `index.json`, no dot folders) and proxies `/ext/<name>/...` to the loopback backends named in `extensions/backends.json` (loopback URLs only, loopback Host only). No folder or no file means no extensions, as before. Pins as in 0.37.0.
+
 ## [0.37.0] - 2026-12-19
 
 ### Added
