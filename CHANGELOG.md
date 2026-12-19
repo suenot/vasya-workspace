@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-19
+
+### Changed
+- **The site's demo looks and works like the 1.x app.** At desktop width the hero demo has the account rail with folders, the chat list with search and All / Contacts / Favorites tabs, the chat, and the agent column with Claude Code and Codex tabs, a "Sees" line, a terminal and a prompt. Search filters the list, and every control works with invented data: accounts, folders, tabs, sending, voice, attachments, QR, settings and bulk leave. The agent column drafts a reply you insert and send yourself. Pins vasya-landing-astro v0.2.0; other pins as in 0.35.2.
+
 ## [0.35.2] - 2026-12-19
 
 ### Fixed
