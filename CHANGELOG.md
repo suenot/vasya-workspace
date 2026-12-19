@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.35.1] - 2026-12-19
+
+### Fixed
+- **www.vasya.app offers VasyaApp v1.15.1.** The release is published, so the version badge and download buttons show 1.15.1 instead of 0.8.0. The version the site falls back to when the GitHub API does not answer at build time is v1.15.1 too. Pins vasya-landing-astro v0.1.1; other pins as in 0.35.0.
+
 ## [0.35.0] - 2026-12-19
 
 ### Changed
