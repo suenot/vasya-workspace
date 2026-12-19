@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.35.2] - 2026-12-19
+
+### Fixed
+- **Search results open and keep their right-click menu.** A chat found in search opens on click even when it is not in the chat list (a person without a dialog, a public channel, the chat of a found message), and global and message results have View profile, Pin, Add to Favorites, Mute and Archive again. WhatsApp search shows only local chats and contacts. Pins vasyaapp v1.15.2.
+- **The chat list syncs in full after an account was logged out and added back.** The change feed reset any cursor below that account's purge, so a fresh client restarted after its first page forever and saw only 500 chats. The purge is now part of the cursor epoch. Pins vasya-engine v0.15.1 (vasya-server 0.4.1); other pins as in 0.35.1.
+
 ## [0.35.1] - 2026-12-19
 
 ### Fixed
