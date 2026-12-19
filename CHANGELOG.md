@@ -4,8 +4,10 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
-### Changed
-- Pins vasyaapp at `8a8ab23` (still v1.15.3 code): its README, translation, API and Android docs now describe the current app (suenot/vasyaapp#77). Docs only, no release.
+## [0.38.0] - 2026-12-19
+
+### Added
+- **The dock agent draws pages in VasyaApp's left rail.** vasya-agent keeps HTML pages in its home folder (`pages/<id>.html`), watches it and sends the page list over the UI stream; the `vasya-ui` MCP server gets `page_write`, `page_list`, `page_delete` and `page_show`. VasyaApp shows the pages as rail items in folders beside the accounts and draws the open one in place of the chat list and chat, in a sandboxed frame, updated in place when the agent edits it. So the agent can keep a dashboard current in the running instance without a rebuild. Pins vasya-agent v0.4.0 and vasyaapp v1.16.0 (also brings the README and docs update of suenot/vasyaapp#77); other pins as in 0.37.1. `docs/agent-dock.md` describes the new routes.
 
 ## [0.37.1] - 2026-12-19
 

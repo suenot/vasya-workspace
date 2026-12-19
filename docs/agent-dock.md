@@ -7,6 +7,7 @@ Status: shipped 2026-12-17 in workspace 0.23.0 (vasyaapp v1.2.0, vasya-agent v0.
 - A right-hand column in VasyaApp (web) with a terminal running their own Claude Code or Codex, signed in with their own subscription. Resizable (drag, arrow keys, double-click resets), opened from the tab on the right edge or with Ctrl+`, width and open state remembered.
 - The agent knows what is on the screen: the account, the chat and the forum topic. "Ответь ему", "о чем этот чат" need no explanation.
 - The agent can drive the app: open a chat or topic, switch the account. The app follows at once.
+- The agent can draw pages in the left rail (vasya-agent 0.4.0, vasyaapp 1.16.0): dashboards, who waits for an answer, charts. A page is an HTML file the agent writes or edits; the open page changes in place at once, in the running instance, with no rebuild. See vasyaapp `docs/agent-pages.md`.
 - The agent can work with Vasya without the UI: read, search and send through the existing vasya-mcp tools.
 - Sending a message needs the owner's approval in the terminal (Claude Code asks for every send). Editing, forwarding and deleting are out of reach: the session key has no such scope and the tools are hidden.
 
@@ -15,7 +16,8 @@ Status: shipped 2026-12-17 in workspace 0.23.0 (vasyaapp v1.2.0, vasya-agent v0.
 ```
 VasyaApp (browser, :8791) ──HTTP+WS (Origin + owner token)──> vasya-agent (Bun, 127.0.0.1:8792)
    │  publishes focus, follows UI commands (SSE)                 │ PTY: claude / codex / shell
-   │                                                             │ MCP vasya-ui (stdio): screen, open_chat, switch_account
+   │  shows agent pages (sandboxed frame)                        │ MCP vasya-ui (stdio): screen, open_chat, switch_account, page_*
+   │                                                             │ pages/<id>.html (watched folder)
    └──HTTP──> vasya-server (:8790) <──agent key (vk_)── vasya-mcp (stdio, data tools)
 ```
 
@@ -37,14 +39,16 @@ Browser routes (exact Origin from `VASYA_AGENT_ORIGINS`, loopback Host, `Authori
 | WS `/terminal` | first frame `{op: "auth", ticket}` within 2 s; replay of the last output, then live bytes; JSON control `resize`, `exit`; one viewer per session |
 | `GET /api/v1/policy`, `PUT /api/v1/policy` | the owner's access policy `{presets: {claude, codex}, level: read or send, accountIds: list or null, ttlHours}`, kept in `~/.vasya-agent/policy.json` (600). A change that narrows the rules closes the live sessions it breaks. VasyaApp edits it in Settings > AI agents (vasyaapp 1.6.0) |
 | `PUT /api/v1/focus` | the app's focus: account, provider, chat (number and provider id), topic, titles, visible |
-| `GET /api/v1/ui/stream` | SSE: UI commands for the app to follow |
+| `GET /api/v1/ui/stream` | SSE: UI commands for the app to follow, and the page list (`pages`) on connect and after each change |
+| `GET /api/v1/pages`, `GET /api/v1/pages/:id` | the agent's pages: the list, one page's HTML |
 
 Session routes (`Authorization: Bearer <session token>`, minted per session, given only to that session's hook and MCP):
 
 | Route | What it does |
 |---|---|
 | `GET /api/v1/focus` | `{state: fresh, stale or none, focus, ageSec}` |
-| `POST /api/v1/ui/commands` | `{op: "open", accountId?, chatId?, providerChatId?, topicId?}`; waits up to 4 s for the app's focus to match, answers `{shown}` |
+| `POST /api/v1/ui/commands` | `{op: "open", accountId?, chatId?, providerChatId?, topicId?}` or `{op: "page", id}`; waits up to 4 s for the app's focus to match, answers `{shown}` |
+| `GET /api/v1/agent/pages`, `PUT` and `DELETE /api/v1/agent/pages/:id` | the session's page tools: list (with the folder), write `{html}`, delete |
 
 ## The session
 
