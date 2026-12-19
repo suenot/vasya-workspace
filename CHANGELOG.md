@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-19
+
+### Added
+- **WhatsApp chats keyed by a hidden id keep their phone number, also when the contact has a name.** The sidecar already reported the number behind each `<digits>@lid` chat, but the server used it only as a title for unnamed chats. vasya-server now stores it on the chat and returns it as `phone` in the provider chat list; VasyaApp shows it in the chat header and chat info and passes it to extensions, so a CRM extension can match the contact by phone. Pins vasya-engine v0.16.0 (vasya-server 0.5.0) and vasyaapp v1.15.3; other pins as in 0.36.1.
+
 ## [0.36.1] - 2026-12-19
 
 ### Fixed
