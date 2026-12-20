@@ -1,6 +1,6 @@
 # Pluggable messenger providers (T7)
 
-Goal: Telegram, Email and WhatsApp are separate modules behind one contract.
+Goal: Telegram, Email, WhatsApp and Discord are separate modules behind one contract.
 You can add a provider, or switch one off, without touching the others.
 
 ## What meta-sovereign does (inspiration, JS, read-only study)
@@ -108,6 +108,8 @@ with an in-app warning about ToS and ban risk before the user links an account.
 7. MCP (vasya-mcp 0.3.0): generic `*_provider_*` tools read and send through WhatsApp and email with the same scoped agent keys; engine v0.7.1 fixed missing scopes and the account allowlist on those routes.
 8. `provider` in SSE events done in v0.7.2 (it also fixed WhatsApp events never reaching SSE). GraphQL subscriptions stay Telegram-only.
 9. Settings UI: WhatsApp accounts, QR link and reader are in vasyaapp 0.12.0 (Settings > Messengers). Not yet: email accounts in the UI, enable/disable of providers, non-Telegram chats in the main chat list (chat ids there are numbers, provider chat ids are strings).
+
+10. ~~Discord bot~~ done in vasya-engine v0.17.0 (crate `vasya-channel-discord` on `twilight`, one gateway per bot started with the server, needs-reply list) and vasyaapp 1.18.0 (add-bot form, bot panel, live messages). Details: [discord.md](discord.md). Not yet: the personal Discord account (user token) as an opt-in sidecar, attachments.
 
 ### Open questions for you
 
