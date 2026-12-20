@@ -1,11 +1,8 @@
 # Discord in Vasya
 
-Discord is a provider like email and WhatsApp (see [provider-modules.md](provider-modules.md)). Two ways in:
+Discord is a provider like email and WhatsApp (see [provider-modules.md](provider-modules.md)). The way in is a **bot** (Discord's own bot API, no terms risk): it sees the servers it is invited to and DMs sent to it. Shipped in vasya-engine 0.17.0 and vasyaapp 1.18.0.
 
-| Way | What it sees | Risk | State |
-|-----|--------------|------|-------|
-| **Bot** (official) | The servers it is invited to, and DMs sent to the bot | None: this is Discord's own bot API | Done: vasya-engine 0.17.0, vasyaapp 1.18.0 |
-| **Personal account** (user token) | Your own DMs, groups and every server you are in | Breaks Discord's terms: the account can be banned | Planned as an opt-in sidecar, like personal WhatsApp |
+A personal account (user token) is not supported. It breaks Discord's terms and can get the account banned, and the owner decided the bot is enough.
 
 ## Add a bot
 
