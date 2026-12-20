@@ -4,6 +4,9 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+### Changed
+- `docs/discord.md`: the personal Discord account (user token) is no longer planned. The bot covers the need and the token route risks a ban.
+
 ## [0.40.0] - 2026-12-20
 
 ### Added
