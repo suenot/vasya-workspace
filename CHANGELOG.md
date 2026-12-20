@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-20
+
+### Changed
+- **Dock session keys have no time limit by default.** vasya-agent's policy accepts `ttlHours: null` (never expires) and uses it for a fresh policy, so a long Claude Code or Codex session is not cut off when its key runs out; a policy file that holds a number keeps it. VasyaApp's Settings > AI agents gets a "No time limit" choice in the session key lifetime select, translated in all 32 locales. Pins vasya-agent v0.5.0 and vasyaapp v1.17.0; other pins as in 0.38.0.
+
 ## [0.38.0] - 2026-12-19
 
 ### Added
