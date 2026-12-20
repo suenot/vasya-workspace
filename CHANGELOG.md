@@ -4,7 +4,10 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.40.1] - 2026-12-21
+
 ### Changed
+- **www.vasya.app shows WhatsApp as Live and adds Discord as Beta** in the Channels row, and the copy that called WhatsApp beta is updated in English and Russian. Pins vasya-landing-astro v0.3.1; other pins as in 0.40.0. Vercel deployed it from the landing repo's master.
 - `docs/discord.md`: the personal Discord account (user token) is no longer planned. The bot covers the need and the token route risks a ban.
 
 ## [0.40.0] - 2026-12-20
