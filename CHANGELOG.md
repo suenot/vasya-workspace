@@ -4,6 +4,16 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-20
+
+### Added
+- **Discord as a fourth messenger, through a bot.** vasya-engine gets the provider `discord` (crate `vasya-channel-discord` on the maintained `twilight` libraries): you add a bot by its token, the bot's server channels are chats, history and send use the generic provider routes, and live messages come on `/events` as `discord:new-message`. One gateway connection per bot starts with vasya-server, so the bot is tracked with no client open; the tokens are stored encrypted per user. A needs-reply list (`GET /providers/discord/accounts/{acc}/inbox`) holds the direct messages, mentions, replies and unanswered questions in watched channels that the bot has not answered yet. VasyaApp adds Discord to the account picker, an add-bot form and a bot panel (connection state, the waiting list, watched channels). vasya-mcp gets `get_discord_waiting` (39 tools).
+- **The dock agent reads that list and posts news, with your yes.** Everything posted to a server is public, so vasya-agent's rules make the agent draft the text, show it with the channel and post only after you confirm; a channel in `discord-autopost.txt` may be posted to without asking. This is prompt text, not a server-side lock. See `docs/discord.md`, which also states what is not built: the personal account (user token, against Discord's terms) as an opt-in sidecar like personal WhatsApp, attachments, a waiting list that survives a restart.
+
+### Changed
+- VasyaApp's desktop app moves to vasya-engine 0.17.0 (was 0.14.4), so it carries the 0.15 and 0.16 sync, WhatsApp and phone-number fixes as well.
+- Pins vasya-engine v0.17.0, vasyaapp v1.18.0 (vasya-mcp 0.5.0) and vasya-agent v0.6.0; other pins as in 0.39.0. Deploy: the local instance needs vasya-server 0.6.0 or newer for the Discord routes.
+
 ## [0.39.0] - 2026-12-20
 
 ### Changed
