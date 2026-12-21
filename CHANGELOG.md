@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.43.1] - 2026-12-22
+
+### Fixed
+- **Plain private messages reach the open chat at once, in every client.** Telegram pushes a private message without buttons or media in a short form, and grammers-session 0.8 filed it under a basic group with the user's id: vasya-server did not store it and live clients got a wrong `chatId`, so an agent reading a bot's chat through vasya-mcp missed the bot's plain answers. The patched library in the engine now keeps the private chat, and the live event also names the sender.
+- Pins vasya-engine v0.18.2 (vasya-server 0.7.2), vasyaapp v1.20.1 and vasyaapp-native v0.11.2, both apps on engine 0.18.2; other pins as in 0.43.0. Deploy: the local instance runs vasya-server 0.7.2 (installed 2026-12-22, checked live with a bot's answers, previous binary kept as `vasya-server.bak-0.7.0`); its UI stays at 1.20.0, which has the same screens.
+
 ## [0.43.0] - 2026-12-22
 
 ### Changed
