@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-21
+
+### Added
+- **The demo on www.vasya.app arranges the account rail by drag and drop, as in the app.** Accounts reorder by dragging; one dropped onto another makes a folder that asks for its name; a folder takes an account dropped on it (a closed one springs open); folders move whole. Right-click (long press on touch) gives New folder, Move to, Remove from folder, Folder settings (name and eight colours), Open or Close and Ungroup; Alt+Up/Down moves the focused item. The landing copies the app's rail rules (`railLayout.ts`, tested with the app's own cases) and its drag code without Solid. The hint under the demo names the gesture. Pins vasya-landing-astro v0.4.0 (deployed by Vercel from master, checked live); other pins as in 0.40.2.
+
 ## [0.40.2] - 2026-12-21
 
 ### Fixed
