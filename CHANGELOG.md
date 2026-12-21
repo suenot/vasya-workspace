@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-22
+
+### Added
+- **An agent can go through a Telegram bot's whole dialog.** Messages from vasya-server now carry the buttons a bot attached, and the new route `POST /accounts/{acc}/chats/{chat_id}/messages/{message_id}/press` presses an inline one and returns the bot's answer. vasya-mcp gets the tool `press_button` (scope `messages:send`, 40 tools now). The button is read from Telegram at that moment, because bots replace their buttons; when the bot does not confirm in time the answer says `answered: false`, and the agent should look at the chat before it presses again.
+- Pins vasya-engine v0.18.0 (vasya-server 0.7.0) and vasyaapp v1.19.0 (vasya-mcp 0.6.0); other pins as in 0.41.0. The app's screens are unchanged, and the desktop app keeps engine 0.17.0. Deploy: the local instance runs vasya-server 0.7.0 with the new vasya-mcp (installed 2026-12-22, previous binary kept as `vasya-server.bak-0.6.1`); its UI stays at 1.18.1.
+
 ## [0.41.0] - 2026-12-21
 
 ### Added
