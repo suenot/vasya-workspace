@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.43.2] - 2026-12-22
+
+### Changed
+- Pins vasyaapp v1.20.1 at its new commit: the vasyaapp history from v1.3.0 on was rewritten, the code is the same. An existing clone needs `git submodule update --init vasyaapp` after the pull. Workspace releases 0.24.0-0.43.1 pin the old commits. Other pins as in 0.43.1; nothing to deploy.
+
 ## [0.43.1] - 2026-12-22
 
 ### Fixed
