@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.40.2] - 2026-12-21
+
+### Fixed
+- **Telegram chat pictures show in the web version.** The web UI showed letters for every Telegram chat: vasya-server lists chats without pictures and serves each one on request, and the page never asked. VasyaApp 1.18.1 loads a chat's picture when its row comes near the screen (three at a time, rows on screen first, kept for the session, dropped from the queue when the row leaves) and waits as long as a 429 asks, doubling after each failure. vasya-engine 0.17.1 (vasya-server 0.6.1) serves the picture the chat shows now, so channels and groups get theirs too; it answers 404 at once for a chat without one and 429 with `Retry-After: 5` for a chat it has not listed yet, instead of walking every dialog of the account, which tripped Telegram's FLOOD_WAIT and held up messaging. CORS exposes `Retry-After`.
+- Pins vasya-engine v0.17.1 and vasyaapp v1.18.1; other pins as in 0.40.1. The desktop app is unchanged (it keeps engine 0.17.0 and saves pictures itself). Deploy: the local instance runs vasya-server 0.6.1 and UI 1.18.1 (installed 2026-12-21, previous binary and UI kept as `vasya-server.bak-0.6.0` and `www.bak-1.18.0`).
+
 ## [0.40.1] - 2026-12-21
 
 ### Changed
