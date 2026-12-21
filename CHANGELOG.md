@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-22
+
+### Changed
+- **"Translate to ..." offers the contact's language in groups and business chats too.** The language is guessed from the country code of a phone number; the app now also reads a number written inside the chat title ("Cargo Kyiv | +380 44 000 0000"). In a one-to-one chat the header and the chat info show that number as well.
+- Pins vasyaapp v1.20.0; other pins as in 0.42.1. Deploy: the local instance runs UI 1.20.0 (installed 2026-12-22, previous UI kept as `www.bak-1.18.1`).
+
 ## [0.42.1] - 2026-12-22
 
 ### Fixed
