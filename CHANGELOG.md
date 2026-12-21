@@ -4,6 +4,11 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.42.1] - 2026-12-22
+
+### Fixed
+- **Accounts can be combined into a folder in the www.vasya.app demo right away.** All four started inside folders, which never nest, so dropping one onto another only reordered them. Telegram and WhatsApp now start loose. Pins vasya-landing-astro v0.4.1 (deployed by Vercel from master, checked live); other pins as in 0.42.0.
+
 ## [0.42.0] - 2026-12-22
 
 ### Added
