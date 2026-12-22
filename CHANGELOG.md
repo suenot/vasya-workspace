@@ -4,6 +4,13 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-22
+
+### Added
+- **LinkedIn is a messenger in Vasya.** A new component outside this workspace, the loopback service [linkedin-automation](https://github.com/suenot/linkedin-automation) v0.1.0, drives LinkedIn's own page in a browser; vasya-server talks to it with a shared token and offers chats, history, live messages and text replies like any other provider. How it works, the risk for the account and the limits: [docs/linkedin.md](docs/linkedin.md).
+- `deploy/local`: a fifth agent `com.suenot.vasya-linkedin` on 127.0.0.1:8794, installed when `uv` is present.
+- Pins vasya-engine v0.19.0 (vasya-server 0.8.0) and vasyaapp v1.21.0 (vasya-mcp 0.6.1); other pins as in 0.43.3. Deploy: the local instance runs all of them (installed 2026-12-22, previous copies kept as `vasya-server.bak-0.7.2` and `www.bak-1.20.0`). Not yet checked with a live LinkedIn account.
+
 ## [0.43.3] - 2026-12-22
 
 ### Changed

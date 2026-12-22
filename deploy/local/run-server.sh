@@ -12,4 +12,6 @@ export VASYA_BIND=127.0.0.1:8790
 export VASYA_DATA_DIR="$HOME_DIR/data"
 export VASYA_CORS_ORIGIN=http://127.0.0.1:8791
 export VASYA_WA_PERSONAL_URL=http://127.0.0.1:8788
+# LinkedIn only when its service is installed (install.sh)
+[ -x "$HOME_DIR/bin/linkedin-automation" ] && export VASYA_LINKEDIN_URL=http://127.0.0.1:8794
 exec "$HOME_DIR/bin/vasya-server"
