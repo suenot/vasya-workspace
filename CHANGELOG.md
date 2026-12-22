@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.43.3] - 2026-12-22
+
+### Changed
+- **The dock agent takes the owner's private rules from the state folder.** Rules that name an account or a phone number live in `~/.vasya-agent/private-rules.md` and are added at session start; the public vasya-agent repository holds only general rules.
+- Pins vasya-agent v0.7.0; other pins as in 0.43.2. The vasya-agent history from v0.3.0 on was rewritten, so older workspace releases pin commits that are gone from its branches: an existing clone needs `git submodule update --init vasya-agent` after the pull. Deploy: the files of 0.7.0 are installed in the local instance (previous copy kept as `agent.bak-0.6.0`); the host picks them up at its next restart.
+
 ## [0.43.2] - 2026-12-22
 
 ### Changed
