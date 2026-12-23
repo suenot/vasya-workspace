@@ -36,7 +36,7 @@ Check their LICENSE before copying anything; take the design, not the code.
 ```
 vasya-channel            traits + normalized types (no grammers, no network deps)
 vasya-channel-telegram   today's vasya-core telegram/ code, implements the trait
-vasya-channel-email      IMAP + SMTP (async-imap, lettre, mail-parser)
+vasya-channel-email      IMAP + SMTP (async-imap, lettre, mail-parser), Google OAuth, macOS Mail
 vasya-channel-whatsapp   Cloud API client + export importer (+ optional unofficial)
 vasya-core               host: ProviderRegistry, shared services (STT, translation, media)
 vasya-server             routes call the registry, never a concrete provider
@@ -83,7 +83,7 @@ nearly all; WhatsApp Cloud API has SEND and LIVE_UPDATES (webhook) only.
 | Provider | Path | Risk |
 | --- | --- | --- |
 | Telegram | existing grammers code, moved behind the trait | none new |
-| Email | IMAP (IDLE for live, poll fallback) + SMTP; later Gmail/Graph OAuth, JMAP | OAuth app review for Gmail; app passwords for the rest |
+| Email | IMAP (IDLE for live, poll fallback) + SMTP with a password or Google OAuth; mailboxes of macOS Mail through Mail itself; later Graph OAuth, JMAP | Google OAuth needs the owner's own client; Mail needs the Automation permission; app passwords for the rest |
 | WhatsApp, tier 1 | chat export import (offline, safe) | none |
 | WhatsApp, tier 2 | official Cloud API: needs a Business number, public webhook endpoint, templates after 24 h | server must be reachable from Meta; fits web-first (T5) |
 | WhatsApp, tier 3 | personal account via an unofficial multi-device library | violates WhatsApp ToS, account bans possible: opt-in feature flag with a warning, never default |
@@ -107,15 +107,16 @@ with an in-app warning about ToS and ban risk before the user links an account.
 6. Translation providers (engine v0.7.0): several saved profiles per user, OpenAI-compatible (OpenRouter, OpenAI, local) and Anthropic native, with presets; human session only.
 7. MCP (vasya-mcp 0.3.0): generic `*_provider_*` tools read and send through WhatsApp and email with the same scoped agent keys; engine v0.7.1 fixed missing scopes and the account allowlist on those routes.
 8. `provider` in SSE events done in v0.7.2 (it also fixed WhatsApp events never reaching SSE). GraphQL subscriptions stay Telegram-only.
-9. Settings UI: WhatsApp accounts, QR link and reader are in vasyaapp 0.12.0 (Settings > Messengers). Not yet: email accounts in the UI, enable/disable of providers, non-Telegram chats in the main chat list (chat ids there are numbers, provider chat ids are strings).
+9. Settings UI: WhatsApp accounts, QR link and reader are in vasyaapp 0.12.0 (Settings > Messengers). Email accounts followed later in Settings > Accounts. Not yet: enable/disable of providers, non-Telegram chats in the main chat list (chat ids there are numbers, provider chat ids are strings).
 
 10. ~~Discord bot~~ done in vasya-engine v0.17.0 (crate `vasya-channel-discord` on `twilight`, one gateway per bot started with the server, needs-reply list) and vasyaapp 1.18.0 (add-bot form, bot panel, live messages). Details: [discord.md](discord.md). Not yet: the personal Discord account (user token) as an opt-in sidecar, attachments.
 11. ~~LinkedIn~~ done in vasya-engine v0.19.0 (crate `vasya-channel-linkedin`, a client of the separate linkedin-automation service) and vasyaapp 1.21.0. Details: [linkedin.md](linkedin.md). Not yet: attachments.
+12. ~~Email without an app password~~ done in vasya-engine v0.20.0 (macOS Mail and Google OAuth in `vasya-channel-email`) and vasyaapp 1.22.0. Details: [email.md](email.md).
 
 ### Open questions for you
 
 - ~~Personal WhatsApp account?~~ Yes, answered: opt-in tier 3.
-- ~~Email scope?~~ Answered: IMAP/SMTP only at first (Gmail OAuth later, if ever).
+- ~~Email scope?~~ Answered: IMAP/SMTP at first; Google OAuth and macOS Mail were added in vasya-engine v0.20.0.
 - ~~Disabled provider and stored sessions?~~ Answered: keep them (encrypted). Removing data is a separate UI action.
 
 

@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-23
+
+### Added
+- **Email without an app password.** Mailboxes already set up in Apple Mail are added with one button and read and sent through Mail itself, which keeps the sign-in. Gmail can also be added with "Sign in with Google" once the owner gives the server their own OAuth client. How each way works, setup and limits: [docs/email.md](docs/email.md).
+- Pins vasya-engine v0.20.0 (vasya-server 0.9.0) and vasyaapp v1.22.0 (vasya-mcp 0.6.1); other pins as in 0.44.1. Deploy: the local instance runs both (installed 2026-12-23, previous copies kept as `vasya-server.bak-0.8.0` and `www.bak-1.21.0`); the other agents were not restarted. Not yet checked with a live Google account.
+
 ## [0.44.1] - 2026-12-23
 
 ### Changed
