@@ -73,4 +73,4 @@ Desktop (Tauri) dock: needs vasya-agent as a sidecar. A plain shell preset. Code
 
 ## Same-site note
 
-The browser treats `localhost` and `127.0.0.1` as different sites, and vasya-agent refuses cross-site requests. The app calls the agent on the loopback name the page was opened on (`agentBaseUrl` in `vasyaapp/src/agent/client.ts`); both names are in the default origins.
+The browser treats `localhost` and `127.0.0.1` as different sites, and vasya-agent refuses cross-site requests. The app calls the agent on the loopback name the page was opened on (`agentBaseUrl` in `vasyaapp/src/agent/client.ts`); both names are in the default origins. On the `https://<name>.local` address of `deploy/local` it calls port 8796 of the same name, where `serve-web.ts` checks the browser's Host and Origin and passes the request to vasya-agent.

@@ -32,6 +32,12 @@ WA="$WS/vasya-engine/sidecars/whatsapp-personal/target/release/vasya-whatsapp-pe
 cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$HERE/run-wa.sh" "$HERE/run-linkedin.sh" "$H/bin/"
 chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh" "$H/bin/run-linkedin.sh"
 
+# https://vasyapp.local: the page under its own name, which Chrome can install as an app
+NAME="${VASYA_LOCAL_NAME:-$(cat "$H/tls/name" 2>/dev/null || echo vasyapp.local)}"
+[[ "$NAME" =~ ^[a-z0-9-]+\.local$ ]] || { echo "VASYA_LOCAL_NAME must look like vasyapp.local" >&2; exit 1; }
+cp "$HERE/local-name.py" "$HERE/run-name.sh" "$H/bin/"
+bash "$HERE/local-cert.sh" "$NAME" --no-trust
+
 # LinkedIn service (optional, needs uv): a pinned release in its own environment
 LINKEDIN_AGENT=""
 if command -v uv >/dev/null; then
@@ -54,7 +60,7 @@ rsync -a --exclude .git --exclude node_modules "$WS/vasya-agent/" "$H/agent.new/
 rm -rf "$H/agent" && mv "$H/agent.new" "$H/agent"
 sed "s#__WS__#$WS#g" "$HERE/run-agent.sh" > "$H/bin/run-agent.sh" && chmod +x "$H/bin/run-agent.sh"
 
-for l in com.suenot.vasya-wa-personal $LINKEDIN_AGENT com.suenot.vasya-server com.suenot.vasya-web com.suenot.vasya-agent; do
+for l in com.suenot.vasya-wa-personal $LINKEDIN_AGENT com.suenot.vasya-server com.suenot.vasya-web com.suenot.vasya-name com.suenot.vasya-agent; do
   sed "s#__HOME__#$HOME#g" "$HERE/$l.plist" > "$HOME/Library/LaunchAgents/$l.plist"
   launchctl bootout "gui/$(id -u)/$l" 2>/dev/null || true
   # bootout is asynchronous: retry bootstrap until the old instance is really gone
@@ -67,3 +73,6 @@ for l in com.suenot.vasya-wa-personal $LINKEDIN_AGENT com.suenot.vasya-server co
   launchctl kickstart "gui/$(id -u)/$l" 2>/dev/null || true
 done
 echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  agent: http://127.0.0.1:8792  token: grep VASYA_LOCAL_TOKEN $H/env"
+# last, because macOS asks for a password here; without it the 127.0.0.1 address still works
+bash "$HERE/local-cert.sh" "$NAME" || echo "The certificate is not trusted yet. Run: bash $HERE/local-cert.sh $NAME"
+echo "App: https://$NAME (Chrome: menu > Cast, save and share > Install page as app)"
