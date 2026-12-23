@@ -41,6 +41,7 @@ function extBackend(name: string): string | null {
 /**
  * Pins, folders and other view settings live in the browser, per address. Opening /move on the 127.0.0.1 address
  * hands them to this process, and the same page on the named address takes them, once. The API token is not among them.
+ * /move?new, used by the Install button, keeps the settings the named address already has.
  */
 const NOT_MOVED = ['vasya-server-config']; // vasyaapp src/transport/http.ts
 let moving: string | null = null;
@@ -51,10 +52,11 @@ const moveHtml = `<!doctype html><meta charset="utf-8"><title>Vasyapp</title><sc
     const all = { ...localStorage };
     for (const key of ${JSON.stringify(NOT_MOVED)}) delete all[key];
     await fetch('/move', { method: 'POST', body: JSON.stringify(all) });
-    location.replace(next + '/move');
+    location.replace(next + '/move' + location.search);
   } else {
     const res = await fetch('/move?take');
-    if (res.ok) for (const [key, value] of Object.entries(await res.json())) localStorage.setItem(key, value);
+    const keep = location.search === '?new';
+    if (res.ok) for (const [key, value] of Object.entries(await res.json())) if (!keep || localStorage.getItem(key) === null) localStorage.setItem(key, value);
     location.replace('/');
   }
 })();
@@ -73,6 +75,47 @@ async function move(req: Request): Promise<Response> {
   const settings = moving;
   moving = null;
   return settings === null ? new Response('nothing to move', { status: 404 }) : new Response(settings, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+}
+
+/**
+ * Whether browsers on this Mac trust the certificate, and the way to make them: local-cert.sh, where macOS shows its
+ * own password window. The page asks for it from its Install button (vasyaapp src/services/installApp.ts).
+ */
+const certScript = join(import.meta.dir, 'local-cert.sh');
+const certFile = join(tlsDir, 'cert.pem');
+let asking = false;
+
+async function trusted(): Promise<boolean> {
+  const ok = async (...cmd: string[]) => (await Bun.spawn(cmd, { stdout: 'ignore', stderr: 'ignore' }).exited) === 0;
+  // The last 30 days count as untrusted: local-cert.sh makes a new certificate then.
+  return (await ok('/usr/bin/openssl', 'x509', '-in', certFile, '-noout', '-checkend', '2592000'))
+    && (await ok('/usr/bin/security', 'verify-cert', '-c', certFile, '-p', 'ssl', '-s', localName));
+}
+
+async function askForTrust(): Promise<void> {
+  try {
+    const before = readFileSync(certFile, 'utf8');
+    await Bun.spawn(['/bin/bash', certScript, localName], { stdout: 'inherit', stderr: 'inherit' }).exited;
+    // A renewed certificate is read at start only; launchd starts this process again.
+    if (readFileSync(certFile, 'utf8') !== before) process.exit(0);
+  } finally {
+    asking = false;
+  }
+}
+
+async function appInstall(req: Request): Promise<Response> {
+  const site = req.headers.get('sec-fetch-site');
+  if (!localName || !existsSync(certScript) || !ownHosts.has(req.headers.get('host') ?? '')) return new Response('not found', { status: 404 });
+  // Another site must not be able to open a password window.
+  if (site !== 'same-origin') return new Response('forbidden', { status: 403 });
+  if (req.method === 'POST') {
+    if (!asking) {
+      asking = true;
+      void askForTrust().catch((e) => console.error('certificate:', e));
+    }
+    return new Response(null, { status: 202 });
+  }
+  return Response.json({ url: namedOrigin, trusted: !asking && (await trusted()), asking }, { headers: { 'cache-control': 'no-store' } });
 }
 
 interface Relay {
@@ -147,6 +190,11 @@ async function forward(req: Request, server: Server<Relay>, target: string, host
 async function page(req: Request): Promise<Response> {
   const { pathname } = new URL(req.url);
   if (pathname === '/move') return move(req);
+  if (pathname === '/app-install') return appInstall(req);
+  // Where http://<name>.local and the installer lead: never to a certificate warning.
+  if (pathname === '/open') {
+    return new Response(null, { status: 307, headers: { location: localName && (await trusted()) ? `${namedOrigin}/` : '/', 'cache-control': 'no-store' } });
+  }
   if (pathname === '/local-config') {
     // Only this UI may read the token: no CORS headers (another site cannot read the answer),
     // the loopback Host (a DNS-rebinding page arrives with its own host name) and a same-origin fetch.

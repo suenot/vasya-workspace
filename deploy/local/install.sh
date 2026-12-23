@@ -35,7 +35,7 @@ chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh" "$H/bin/r
 # https://vasyapp.local: the page under its own name, which Chrome can install as an app
 NAME="${VASYA_LOCAL_NAME:-$(cat "$H/tls/name" 2>/dev/null || echo vasyapp.local)}"
 [[ "$NAME" =~ ^[a-z0-9-]+\.local$ ]] || { echo "VASYA_LOCAL_NAME must look like vasyapp.local" >&2; exit 1; }
-cp "$HERE/local-name.py" "$HERE/run-name.sh" "$H/bin/"
+cp "$HERE/local-name.py" "$HERE/run-name.sh" "$HERE/local-cert.sh" "$H/bin/"
 bash "$HERE/local-cert.sh" "$NAME" --no-trust
 
 # LinkedIn service (optional, needs uv): a pinned release in its own environment
@@ -74,5 +74,9 @@ for l in com.suenot.vasya-wa-personal $LINKEDIN_AGENT com.suenot.vasya-server co
 done
 echo "UI: http://127.0.0.1:8791  API: http://127.0.0.1:8790  agent: http://127.0.0.1:8792  token: grep VASYA_LOCAL_TOKEN $H/env"
 # last, because macOS asks for a password here; without it the 127.0.0.1 address still works
-bash "$HERE/local-cert.sh" "$NAME" || echo "The certificate is not trusted yet. Run: bash $HERE/local-cert.sh $NAME"
-echo "App: https://$NAME (Chrome: menu > Cast, save and share > Install page as app)"
+CERT="$(cksum < "$H/tls/cert.pem")"
+bash "$HERE/local-cert.sh" "$NAME" || echo "The certificate is not trusted yet. The Install button in the app asks again."
+# the web server reads a renewed certificate at start only
+if [ "$CERT" != "$(cksum < "$H/tls/cert.pem")" ]; then launchctl kickstart -k "gui/$(id -u)/com.suenot.vasya-web"; sleep 2; fi
+echo "App: http://$NAME (in Chrome: the Install button at the bottom left)"
+open "http://127.0.0.1:8791/open" || true
