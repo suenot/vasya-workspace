@@ -4,6 +4,13 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-23
+
+### Added
+- **The local web version has its own address, `https://vasyapp.local`, so Chrome can install it as an app.** The address works on that Mac only and is not announced to the network. A new launchd agent, `com.suenot.vasya-name`, holds the name and passes port 443 to `serve-web.ts`, which now also passes the API and the agent dock host through that address. `install.sh` makes the certificate on your Mac, for this one name, and macOS asks for the password once to trust it. `http://127.0.0.1:8791` keeps working. Install steps, the certificate and how to undo it: [deploy/local](deploy/local/README.md).
+- `http://127.0.0.1:8791/move` copies pins, folders, favorites and mutes to the new address, because a browser keeps them per address.
+- Pins vasyaapp v1.23.0; other pins as in 0.45.0. Deploy: the local instance runs it (installed 2026-12-23, previous copy kept as `www.bak-1.22.0`; vasya-server and vasya-agent were not restarted). Checked in Firefox (Camoufox); trusting the certificate and installing from Chrome need the owner's password and were not checked.
+
 ## [0.45.0] - 2026-12-23
 
 ### Added

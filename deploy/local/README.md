@@ -24,20 +24,33 @@ Then build and start everything:
 
 ```bash
 bash deploy/local/install.sh
-open http://127.0.0.1:8791
+open https://vasyapp.local
 ```
 
-The first build of vasya-server takes several minutes. The page connects to the API by itself; sign in to Telegram inside it.
+The first build of vasya-server takes several minutes. At the end macOS asks for your password once, to trust the certificate of `https://vasyapp.local`. If you decline, everything still works at `http://127.0.0.1:8791`, only without installing it as an app. The page connects to the API by itself; sign in to Telegram inside it.
 
 To update after a release: `git pull`, run the same `submodule update` command again, then `bash deploy/local/install.sh`.
 
 The installer uses launchd, so it works on macOS only. On Linux the `run-*.sh` scripts and `serve-web.ts` in this folder show what to start, but there is no installer for them yet.
 
+## Install it as an app in Chrome
+
+1. Open `https://vasyapp.local`. Used the `http://127.0.0.1:8791` address before? Open `http://127.0.0.1:8791/move` first, once: it copies pins, folders, favorites and mutes to the new address and takes you there. The browser keeps these per address. Settings with the same name at the new address are replaced.
+2. In the Chrome menu choose Cast, save and share, then Install page as app.
+
+Vasyapp then opens in its own window with its own Dock icon.
+
+If Chrome warns about the certificate, run `bash deploy/local/local-cert.sh vasyapp.local` and enter the password in the macOS window.
+
+Another name: `VASYA_LOCAL_NAME=chat.local bash deploy/local/install.sh` (lowercase letters, digits and hyphens, ending in `.local`). The installer remembers it.
+
 ## How it runs
 
 VasyaApp web UI, vasya-server and vasya-agent as launchd agents, loopback only.
 
-- UI: http://127.0.0.1:8791 (static, Bun)
+- UI: https://vasyapp.local, and the same page at http://127.0.0.1:8791 (static, Bun)
+- The name (com.suenot.vasya-name, `local-name.py`): registers `vasyapp.local` with the macOS resolver for this Mac only, so it is not announced to the network, and passes port 443 to the TLS port 8795 of `serve-web.ts`; port 80 redirects to https. Both ports are bound to the loopback interface. At this address the page and the API share one origin, and the agent dock host answers on port 8796.
+- The certificate (`local-cert.sh`, files in `~/.vasya-web/tls`): signed by an authority made on your Mac that is valid for this one name only, and whose key is deleted right after signing. It lasts 800 days; running `install.sh` in its last 30 days makes a new one. To stop trusting it: `security remove-trusted-cert ~/.vasya-web/tls/ca.pem`.
 - API: http://127.0.0.1:8790 (vasya-server, embedded auth)
 - Agent dock host: http://127.0.0.1:8792 (vasya-agent, com.suenot.vasya-agent). It runs your own Claude Code or Codex for the dock (the `>_` button or Ctrl+\`). It needs the CLI installed and signed in; on the first run Claude Code asks once to trust `~/.vasya-agent/work`.
 - State: ~/.vasya-web (env with generated keys, data/, logs/), all mode 600/700.
@@ -46,6 +59,6 @@ VasyaApp web UI, vasya-server and vasya-agent as launchd agents, loopback only.
 - WhatsApp personal number: a third agent (com.suenot.vasya-wa-personal, 127.0.0.1:8788) runs the unofficial sidecar; build it first with `cargo build --release` in vasya-engine/sidecars/whatsapp-personal. Linking a number can get it banned.
 - LinkedIn: a fifth agent (com.suenot.vasya-linkedin, 127.0.0.1:8794) runs [linkedin-automation](https://github.com/suenot/linkedin-automation); the installer adds it when [uv](https://docs.astral.sh/uv/) is present. Browser profiles stay in `~/.vasya-web/linkedin`. LinkedIn's terms forbid automation and it can restrict the account; see [docs/linkedin.md](../../docs/linkedin.md).
 - Email: mailboxes of Apple Mail and "Sign in with Google" work here; for Google add your OAuth client to `~/.vasya-web/env`. See [docs/email.md](../../docs/email.md).
-- Stop: `launchctl bootout gui/$(id -u)/com.suenot.vasya-web` and the same for `com.suenot.vasya-server`, `com.suenot.vasya-agent`, `com.suenot.vasya-wa-personal` and `com.suenot.vasya-linkedin`.
-- Nothing listens on other interfaces: check with `lsof -nP -iTCP -sTCP:LISTEN | grep -E '87(88|9[0-4])'`.
+- Stop: `launchctl bootout gui/$(id -u)/com.suenot.vasya-web` and the same for `com.suenot.vasya-name`, `com.suenot.vasya-server`, `com.suenot.vasya-agent`, `com.suenot.vasya-wa-personal` and `com.suenot.vasya-linkedin`.
+- Nothing is reachable from other computers. `lsof -nP -iTCP -sTCP:LISTEN | grep -E ':(80|443|87(88|9[0-6])) '` shows 127.0.0.1 for every port except 80 and 443: these two show `*`, because macOS lets a normal user open them only that way, but they are bound to the loopback interface and also refuse any connection that does not come from this Mac.
 - Your own extensions (vasyaapp `docs/extensions.md`) live in `~/.vasya-web/extensions`, outside the build, so `install.sh` keeps them: `index.json` and each extension's browser files are served at `/extensions/`. An extension with a loopback backend lists it in `~/.vasya-web/extensions/backends.json` (`{"<name>": "http://127.0.0.1:<port>"}`, loopback URLs only); the page reaches it at `/ext/<name>/...`. Its `.ts` and other `.json` files and dot folders are never served. `VASYA_EXTENSIONS_DIR` moves the folder.
