@@ -24,10 +24,9 @@ Then build and start everything:
 
 ```bash
 bash deploy/local/install.sh
-open https://vasyapp.local
 ```
 
-The first build of vasya-server takes several minutes. At the end macOS asks for your password once, to trust the certificate of `https://vasyapp.local`. If you decline, everything still works at `http://127.0.0.1:8791`, only without installing it as an app. The page connects to the API by itself; sign in to Telegram inside it.
+The first build of vasya-server takes several minutes. At the end macOS asks for your password once, to trust the certificate of `https://vasyapp.local`, and the page opens in your browser. If you decline, it opens at `http://127.0.0.1:8791` and everything still works there; the Install button in the app asks again whenever you like. Later just type `vasyapp.local` in the browser: it leads to the address that works. The page connects to the API by itself; sign in to Telegram inside it.
 
 To update after a release: `git pull`, run the same `submodule update` command again, then `bash deploy/local/install.sh`.
 
@@ -35,12 +34,12 @@ The installer uses launchd, so it works on macOS only. On Linux the `run-*.sh` s
 
 ## Install it as an app in Chrome
 
-1. Open `https://vasyapp.local`. Used the `http://127.0.0.1:8791` address before? Open `http://127.0.0.1:8791/move` first, once: it copies pins, chat folders, favorites and mutes to the new address and takes you there. The browser keeps these per address; account folders in the left rail live on the server and are the same everywhere. Settings with the same name at the new address are replaced.
-2. In the Chrome menu choose Cast, save and share, then Install page as app.
+1. Open `vasyapp.local`. Used the `http://127.0.0.1:8791` address before? Open `http://127.0.0.1:8791/move` first, once: it copies pins, chat folders, favorites and mutes to the new address and takes you there. The browser keeps these per address; account folders in the left rail live on the server and are the same everywhere. Settings with the same name at the new address are replaced.
+2. Click the Install button at the bottom of the left rail, or the install icon in the address bar.
 
 Vasyapp then opens in its own window with its own Dock icon.
 
-If Chrome warns about the certificate, run `bash deploy/local/local-cert.sh vasyapp.local` and enter the password in the macOS window.
+If the certificate is not trusted yet, the Install button says so and opens the password window of macOS. If Chrome still shows "Not Secure" after that, quit it completely (Cmd+Q) and open it again: a running Chrome can keep the old state. Without the app the same is done by `bash deploy/local/local-cert.sh vasyapp.local`.
 
 Another name: `VASYA_LOCAL_NAME=chat.local bash deploy/local/install.sh` (lowercase letters, digits and hyphens, ending in `.local`). The installer remembers it.
 
@@ -49,8 +48,8 @@ Another name: `VASYA_LOCAL_NAME=chat.local bash deploy/local/install.sh` (lowerc
 VasyaApp web UI, vasya-server and vasya-agent as launchd agents, loopback only.
 
 - UI: https://vasyapp.local, and the same page at http://127.0.0.1:8791 (static, Bun)
-- The name (com.suenot.vasya-name, `local-name.py`): registers `vasyapp.local` with the macOS resolver for this Mac only, so it is not announced to the network, and passes port 443 to the TLS port 8795 of `serve-web.ts`; port 80 redirects to https. Both ports are bound to the loopback interface. At this address the page and the API share one origin, and the agent dock host answers on port 8796.
-- The certificate (`local-cert.sh`, files in `~/.vasya-web/tls`): signed by an authority made on your Mac that is valid for this one name only, and whose key is deleted right after signing. It lasts 800 days; running `install.sh` in its last 30 days makes a new one. To stop trusting it: `security remove-trusted-cert ~/.vasya-web/tls/ca.pem`.
+- The name (com.suenot.vasya-name, `local-name.py`): registers `vasyapp.local` with the macOS resolver for this Mac only, so it is not announced to the network, and passes port 443 to the TLS port 8795 of `serve-web.ts`; port 80 leads to `/open` of `serve-web.ts`, which goes to https when the certificate is trusted and to the 127.0.0.1 page when it is not. Both ports are bound to the loopback interface. At this address the page and the API share one origin, and the agent dock host answers on port 8796.
+- The certificate (`local-cert.sh`, files in `~/.vasya-web/tls`): signed by an authority made on your Mac that is valid for this one name only, and whose key is deleted right after signing. It lasts 800 days; in its last 30 days the app shows a button that makes and trusts a new one (`install.sh` does it too). `serve-web.ts` reports the state at `GET /app-install` and runs `local-cert.sh` at `POST /app-install`, for requests of its own page only. To stop trusting it: `security remove-trusted-cert ~/.vasya-web/tls/ca.pem`.
 - API: http://127.0.0.1:8790 (vasya-server, embedded auth)
 - Agent dock host: http://127.0.0.1:8792 (vasya-agent, com.suenot.vasya-agent). It runs your own Claude Code or Codex for the dock (the `>_` button or Ctrl+\`). It needs the CLI installed and signed in; on the first run Claude Code asks once to trust `~/.vasya-agent/work`.
 - State: ~/.vasya-web (env with generated keys, data/, logs/), all mode 600/700.

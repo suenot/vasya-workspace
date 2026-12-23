@@ -2,7 +2,8 @@
 """Gives the local VasyaApp page its own name: https://vasyapp.local, on this computer only.
 
 - Registers the name with the system resolver (dns-sd) for local use, so nothing is announced to the network.
-- Forwards port 443 to the TLS port of serve-web.ts and sends plain http there. macOS lets a normal user open
+- Forwards port 443 to the TLS port of serve-web.ts; plain http goes to its /open, which picks https only when
+  the certificate is trusted, so nobody meets a browser warning. macOS lets a normal user open
   a low port only on all addresses; binding the socket to lo0 keeps it unreachable from other computers.
 
 Usage: local-name.py <name>.local <tls-port>
@@ -69,7 +70,7 @@ async def redirect(reader, writer):
         return
     try:
         await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 5)
-        writer.write(f"HTTP/1.1 307 Temporary Redirect\r\nLocation: https://{NAME}/\r\n"
+        writer.write(f"HTTP/1.1 307 Temporary Redirect\r\nLocation: http://127.0.0.1:8791/open\r\n"
                      "Content-Length: 0\r\nConnection: close\r\n\r\n".encode())
         await writer.drain()
     except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError, asyncio.LimitOverrunError):

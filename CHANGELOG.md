@@ -4,6 +4,16 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-12-23
+
+### Added
+- **Trusting the certificate and installing the app are part of the app now.** Until the certificate of `https://vasyapp.local` is trusted, Chrome shows "Not Secure" and offers no installation, and people had to find a Terminal command. The page has an Install button that opens the macOS password window and then the browser's install dialog; `serve-web.ts` answers it at `/app-install`, to its own page only. In the last 30 days of the certificate the same button renews it.
+
+### Changed
+- `http://vasyapp.local` no longer leads to a certificate warning: it opens the https address only when the certificate is trusted, otherwise the 127.0.0.1 page. The installer opens the page at the end by the same rule.
+- Running `install.sh` again keeps a working certificate until its replacement is trusted.
+- Pins vasyaapp v1.25.0; other pins as in 0.47.0. Deploy: the local instance runs it (installed 2026-12-23, previous copy kept as `www.bak-1.24.0`; vasya-server and vasya-agent were not restarted). Checked in Firefox (Camoufox) with a simulated install API, and the web server with a second instance on other ports; Chrome's own dialog and the password window opened from the page were not checked.
+
 ## [0.47.0] - 2026-12-23
 
 ### Changed
