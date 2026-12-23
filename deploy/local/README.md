@@ -35,7 +35,7 @@ The installer uses launchd, so it works on macOS only. On Linux the `run-*.sh` s
 
 ## Install it as an app in Chrome
 
-1. Open `https://vasyapp.local`. Used the `http://127.0.0.1:8791` address before? Open `http://127.0.0.1:8791/move` first, once: it copies pins, folders, favorites and mutes to the new address and takes you there. The browser keeps these per address. Settings with the same name at the new address are replaced.
+1. Open `https://vasyapp.local`. Used the `http://127.0.0.1:8791` address before? Open `http://127.0.0.1:8791/move` first, once: it copies pins, chat folders, favorites and mutes to the new address and takes you there. The browser keeps these per address; account folders in the left rail live on the server and are the same everywhere. Settings with the same name at the new address are replaced.
 2. In the Chrome menu choose Cast, save and share, then Install page as app.
 
 Vasyapp then opens in its own window with its own Dock icon.
