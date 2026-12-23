@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-12-23
+
+### Changed
+- **Account folders and connected Telegram accounts come from the server, not from the browser.** vasya-server keeps one rail layout (order, folders, colors) per user and announces changes, so every browser and every address of the web version shows the same rail; the browser keeps a copy only for a quick start. The first browser with folders that opens 1.24.0 uploads them.
+- Pins vasya-engine v0.21.0 (vasya-server 0.10.0) and vasyaapp v1.24.0; other pins as in 0.46.0. Deploy: the local instance runs both (installed 2026-12-23, previous copies kept as `vasya-server.bak-0.9.0` and `www.bak-1.23.0`); the other agents were not restarted. Checked on a test server with two browsers, and on the local instance that a clean browser gets the connected Telegram accounts.
+
 ## [0.46.0] - 2026-12-23
 
 ### Added
