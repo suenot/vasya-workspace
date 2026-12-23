@@ -4,6 +4,12 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.44.1] - 2026-12-23
+
+### Changed
+- The site names LinkedIn as the fifth channel, in beta, with the limits and the account risk (vasya-landing-astro issue 16).
+- Pins vasya-landing-astro v0.5.0, live on www.vasya.app; other pins as in 0.44.0.
+
 ## [0.44.0] - 2026-12-22
 
 ### Added
