@@ -5,7 +5,7 @@ Workspace for the VasyaApp ecosystem. Each project is a git submodule.
 | Repo | Visibility | Purpose |
 |------|-----------|---------|
 | [vasyaapp](https://github.com/suenot/vasyaapp) | public | The Telegram Client for Deep Focus |
-| [vasya-engine](https://github.com/suenot/vasya-engine) | public | Shared Rust engine: Telegram, email, WhatsApp, Discord, LinkedIn, X, Instagram, Pinterest and TikTok providers, REST/GraphQL/SSE server, translation |
+| [vasya-engine](https://github.com/suenot/vasya-engine) | public | Shared Rust engine: Telegram, email, WhatsApp, Discord, LinkedIn, X, Instagram, Pinterest, TikTok and Threads providers, REST/GraphQL/SSE server, translation |
 | [vasyaapp-native](https://github.com/suenot/vasyaapp-native) | public | Native GPUI / Iced desktop clients on a shared Rust engine |
 | [vasya-agent](https://github.com/suenot/vasya-agent) | public | Loopback host of the agent dock: the owner's Claude Code or Codex beside VasyaApp, screen focus, UI commands over MCP |
 | [vasya-landing](https://github.com/suenot/vasya-landing) | public | Landing page |

@@ -4,6 +4,17 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-24
+
+### Added
+- **Threads direct messages in Vasya.** The loopback service [threads-automation](https://github.com/suenot/threads-automation) v1.1.0 drives Threads' own page in a browser, like the services for the other five networks, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation) v0.3.0. You sign in with a Threads or an Instagram login. A chat stays unread on Threads, also when you reply. A message holds up to 1000 characters. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-threads` on 127.0.0.1:8798. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Fixed
+- instagram-automation moves from v0.3.1 to v0.3.2: a chat whose last message is a reaction no longer breaks the chat list.
+
+### Changed
+- Pins vasya-engine v0.26.0 (vasya-server 0.15.0), vasyaapp v1.30.0 (vasya-mcp 0.6.6) and vasya-landing-astro v0.10.0; other pins as in 0.52.1. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.14.0` and `www.bak-1.29.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented Threads inbox. The Instagram and Threads services also read real conversations, without sending anything or marking anything as read. Nothing has been sent to a live chat yet.
+
 ## [0.52.1] - 2026-12-24
 
 ### Fixed
