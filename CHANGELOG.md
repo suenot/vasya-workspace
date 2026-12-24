@@ -4,6 +4,14 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-24
+
+### Added
+- **Pinterest direct messages in Vasya.** The loopback service [pinterest-automation](https://github.com/suenot/pinterest-automation) v0.4.0 drives Pinterest's own page in a browser, like the services for LinkedIn, X and Instagram, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation) v0.1.0. A message holds up to 1000 characters; Pinterest may mark a chat opened in Vasya as read, which could not be checked yet. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-pinterest` on 127.0.0.1:8800. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Changed
+- Pins vasya-engine v0.24.0 (vasya-server 0.13.0), vasyaapp v1.28.0 (vasya-mcp 0.6.4) and vasya-landing-astro v0.8.0; other pins as in 0.50.0. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.12.0` and `www.bak-1.27.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented Pinterest inbox. With a real account only the sign-in state, the empty inbox and the message field were checked: a live conversation has not been read or answered yet.
+
 ## [0.50.0] - 2026-12-24
 
 ### Added
