@@ -17,4 +17,5 @@ export VASYA_WA_PERSONAL_URL=http://127.0.0.1:8788
 [ -x "$HOME_DIR/bin/x-automation" ] && export VASYA_X_URL=http://127.0.0.1:8797
 [ -x "$HOME_DIR/bin/instagram-automation" ] && export VASYA_INSTAGRAM_URL=http://127.0.0.1:8799
 [ -x "$HOME_DIR/bin/pinterest-automation" ] && export VASYA_PINTEREST_URL=http://127.0.0.1:8800
+[ -x "$HOME_DIR/bin/tiktok-automation" ] && export VASYA_TIKTOK_URL=http://127.0.0.1:8801
 exec "$HOME_DIR/bin/vasya-server"
