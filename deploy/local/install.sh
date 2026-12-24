@@ -5,8 +5,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WS="$(cd "$HERE/../.." && pwd)"
 H="$HOME/.vasya-web"
-mkdir -p "$H/bin" "$H/data" "$H/logs" "$H/wa-personal" "$H/linkedin" "$HOME/Library/LaunchAgents"
-chmod 700 "$H" "$H/data" "$H/wa-personal" "$H/linkedin"
+mkdir -p "$H/bin" "$H/data" "$H/logs" "$H/wa-personal" "$H/linkedin" "$H/x" "$HOME/Library/LaunchAgents"
+chmod 700 "$H" "$H/data" "$H/wa-personal" "$H/linkedin" "$H/x"
 
 if [ ! -f "$H/env" ]; then
   umask 077
@@ -14,8 +14,10 @@ if [ ! -f "$H/env" ]; then
 fi
 # shared secret between vasya-server and the WhatsApp personal sidecar
 grep -q '^VASYA_WA_PERSONAL_TOKEN=' "$H/env" || echo "VASYA_WA_PERSONAL_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
-# shared secret between vasya-server and the LinkedIn service
-grep -q '^VASYA_LINKEDIN_TOKEN=' "$H/env" || echo "VASYA_LINKEDIN_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
+# shared secrets between vasya-server and the LinkedIn and X services
+for n in LINKEDIN X; do
+  grep -q "^VASYA_${n}_TOKEN=" "$H/env" || echo "VASYA_${n}_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
+done
 chmod 600 "$H/env"
 # Telegram api_id/api_hash: reuse the desktop app's .env without reading it into any log
 if [ -f "$WS/vasyaapp/.env" ]; then
@@ -29,8 +31,9 @@ fi
 cp "$WS/vasya-engine/target/release/vasya-server" "$H/bin/vasya-server.new" && mv "$H/bin/vasya-server.new" "$H/bin/vasya-server"
 WA="$WS/vasya-engine/sidecars/whatsapp-personal/target/release/vasya-whatsapp-personal"
 [ -x "$WA" ] && cp "$WA" "$H/bin/vasya-whatsapp-personal.new" && mv "$H/bin/vasya-whatsapp-personal.new" "$H/bin/vasya-whatsapp-personal"
-cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$HERE/run-wa.sh" "$HERE/run-linkedin.sh" "$H/bin/"
-chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh" "$H/bin/run-linkedin.sh"
+cp "$HERE/serve-web.ts" "$HERE/run-server.sh" "$HERE/run-web.sh" "$HERE/run-wa.sh" "$HERE/run-automation.sh" "$H/bin/"
+chmod +x "$H/bin/run-server.sh" "$H/bin/run-web.sh" "$H/bin/run-wa.sh" "$H/bin/run-automation.sh"
+rm -f "$H/bin/run-linkedin.sh" # its name before 0.49.0
 
 # https://vasyapp.local: the page under its own name, which Chrome can install as an app
 NAME="${VASYA_LOCAL_NAME:-$(cat "$H/tls/name" 2>/dev/null || echo vasyapp.local)}"
@@ -38,13 +41,16 @@ NAME="${VASYA_LOCAL_NAME:-$(cat "$H/tls/name" 2>/dev/null || echo vasyapp.local)
 cp "$HERE/local-name.py" "$HERE/run-name.sh" "$HERE/local-cert.sh" "$H/bin/"
 bash "$HERE/local-cert.sh" "$NAME" --no-trust
 
-# LinkedIn service (optional, needs uv): a pinned release in its own environment
-LINKEDIN_AGENT=""
+# LinkedIn and X services (optional, need uv): pinned releases, each in its own environment
+AUTOMATION_AGENTS=()
 if command -v uv >/dev/null; then
-  UV_TOOL_DIR="$H/tools" UV_TOOL_BIN_DIR="$H/bin" uv tool install --quiet --force --python 3.13 "git+https://github.com/suenot/linkedin-automation@v0.1.0"
-  LINKEDIN_AGENT=com.suenot.vasya-linkedin
+  for p in linkedin@v0.2.0 x@v0.2.0; do
+    n="${p%@*}"
+    UV_TOOL_DIR="$H/tools" UV_TOOL_BIN_DIR="$H/bin" uv tool install --quiet --force --python 3.13 "git+https://github.com/suenot/$n-automation@${p#*@}"
+    AUTOMATION_AGENTS+=("com.suenot.vasya-$n")
+  done
 else
-  echo "uv not found: LinkedIn is left out (https://docs.astral.sh/uv/)"
+  echo "uv not found: LinkedIn and X are left out (https://docs.astral.sh/uv/)"
 fi
 
 ( cd "$WS/vasyaapp" && bun install --frozen-lockfile && VITE_VASYA_API_URL=http://127.0.0.1:8790 bun run build )
@@ -60,8 +66,10 @@ rsync -a --exclude .git --exclude node_modules "$WS/vasya-agent/" "$H/agent.new/
 rm -rf "$H/agent" && mv "$H/agent.new" "$H/agent"
 sed "s#__WS__#$WS#g" "$HERE/run-agent.sh" > "$H/bin/run-agent.sh" && chmod +x "$H/bin/run-agent.sh"
 
-for l in com.suenot.vasya-wa-personal $LINKEDIN_AGENT com.suenot.vasya-server com.suenot.vasya-web com.suenot.vasya-name com.suenot.vasya-agent; do
-  sed "s#__HOME__#$HOME#g" "$HERE/$l.plist" > "$HOME/Library/LaunchAgents/$l.plist"
+for l in com.suenot.vasya-wa-personal ${AUTOMATION_AGENTS[@]+"${AUTOMATION_AGENTS[@]}"} com.suenot.vasya-server com.suenot.vasya-web com.suenot.vasya-name com.suenot.vasya-agent; do
+  PLIST="$HERE/$l.plist"
+  [ -f "$PLIST" ] || PLIST="$HERE/com.suenot.vasya-automation.plist"
+  sed -e "s#__HOME__#$HOME#g" -e "s#__NETWORK__#${l#com.suenot.vasya-}#g" "$PLIST" > "$HOME/Library/LaunchAgents/$l.plist"
   launchctl bootout "gui/$(id -u)/$l" 2>/dev/null || true
   # bootout is asynchronous: retry bootstrap until the old instance is really gone
   for i in 1 2 3 4 5 6; do

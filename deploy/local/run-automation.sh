@@ -1,0 +1,16 @@
+#!/bin/bash
+# Runs the <network>-automation service (unofficial: the network can restrict the account). Loopback only.
+set -euo pipefail
+NETWORK="${1:-}"
+case "$NETWORK" in
+  linkedin) NAME=LINKEDIN PORT=8794 ;;
+  x) NAME=X PORT=8797 ;;
+  *) echo "usage: run-automation.sh linkedin|x" >&2; exit 2 ;;
+esac
+HOME_DIR="$HOME/.vasya-web"
+# read without exporting: the service gets its own token and none of the other secrets
+. "$HOME_DIR/env"
+TOKEN="VASYA_${NAME}_TOKEN"
+export "${NAME}_AUTOMATION_TOKEN=${!TOKEN}"
+export "${NAME}_AUTOMATION_STATE_DIR=$HOME_DIR/$NETWORK"
+exec "$HOME_DIR/bin/$NETWORK-automation" serve --port "$PORT"

@@ -4,6 +4,17 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-24
+
+### Added
+- **X direct messages in Vasya.** Another component outside this workspace, the loopback service [x-automation](https://github.com/suenot/x-automation) v0.2.0, drives X's own page in a browser, as [linkedin-automation](https://github.com/suenot/linkedin-automation) does for LinkedIn. X encrypts its chats, so the sign-in window also asks for the chat PIN. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-x` on 127.0.0.1:8797. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Changed
+- **One path for every network that works this way.** Both services stand on the shared package [inbox-automation](https://github.com/suenot/inbox-automation) v0.1.0 and answer the same API; vasya-server reaches them with one crate, `vasya-channel-automation`, and the app shows them with one set of screens. The next network adds a row to a table instead of a module.
+- `run-automation.sh <network>` and one launchd template replace `run-linkedin.sh` and its plist, and a service now gets only its own token from `env`. linkedin-automation moves from v0.1.0 to v0.2.0.
+- `docs/linkedin.md` became `docs/automation.md`; the old address leads there.
+- Pins vasya-engine v0.22.1 (vasya-server 0.11.1), vasyaapp v1.26.0 (vasya-mcp 0.6.2) and vasya-landing-astro v0.6.0; other pins as in 0.48.0. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.10.0` and `www.bak-1.25.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with invented X and LinkedIn inboxes. A live X chat has not been read or answered yet: that needs an account with a chat PIN.
+
 ## [0.48.0] - 2026-12-23
 
 ### Added
