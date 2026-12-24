@@ -19,4 +19,5 @@ export VASYA_WA_PERSONAL_URL=http://127.0.0.1:8788
 [ -x "$HOME_DIR/bin/pinterest-automation" ] && export VASYA_PINTEREST_URL=http://127.0.0.1:8800
 [ -x "$HOME_DIR/bin/tiktok-automation" ] && export VASYA_TIKTOK_URL=http://127.0.0.1:8801
 [ -x "$HOME_DIR/bin/threads-automation" ] && export VASYA_THREADS_URL=http://127.0.0.1:8798
+[ -x "$HOME_DIR/bin/youtube-automation" ] && export VASYA_YOUTUBE_URL=http://127.0.0.1:8803
 exec "$HOME_DIR/bin/vasya-server"
