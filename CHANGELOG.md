@@ -4,6 +4,14 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.54.1] - 2026-12-24
+
+### Fixed
+- **The site offers the latest downloads again.** When the GitHub API refused the site's build, the published page led to the files of v1.15.1. The version now also comes from GitHub's "latest release" page, and a build that cannot learn it stops, so the published site keeps its links.
+
+### Changed
+- Pins vasya-landing-astro v0.11.1; other pins as in 0.54.0.
+
 ## [0.54.0] - 2026-12-24
 
 ### Added
