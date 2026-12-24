@@ -6,7 +6,8 @@ case "$NETWORK" in
   linkedin) NAME=LINKEDIN PORT=8794 ;;
   x) NAME=X PORT=8797 ;;
   instagram) NAME=INSTAGRAM PORT=8799 ;;
-  *) echo "usage: run-automation.sh linkedin|x|instagram" >&2; exit 2 ;;
+  pinterest) NAME=PINTEREST PORT=8800 ;;
+  *) echo "usage: run-automation.sh linkedin|x|instagram|pinterest" >&2; exit 2 ;;
 esac
 HOME_DIR="$HOME/.vasya-web"
 # read without exporting: the service gets its own token and none of the other secrets
