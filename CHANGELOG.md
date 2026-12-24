@@ -4,6 +4,15 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.55.1] - 2026-12-25
+
+### Fixed
+- **A chat that cannot be read no longer hides the news of other chats.** In all eight social networks, one failed read dropped the new-message events of that chat and of every chat after it. The services now repeat the read; if it fails again, only the newest message of that chat is reported.
+- **LinkedIn, Instagram, Pinterest, TikTok and Threads have the same fixes as X and Facebook.** A deleted chat no longer makes an old message look new, and up to 100 chats with news are reported at one look instead of 20. In these five and in YouTube, a message that left while the journal could not be written now counts as uncertain, not as unsent.
+
+### Changed
+- All eight services stand on [inbox-automation](https://github.com/suenot/inbox-automation) v0.3.4. `install.sh` takes linkedin-automation v0.2.2, x-automation v0.2.3, instagram-automation v0.3.3, pinterest-automation v0.4.3, tiktok-automation v0.3.2, threads-automation v1.1.1, facebook-automation v1.2.1 and youtube-automation v0.3.1; submodule pins as in 0.55.0. Deploy: the local instance runs them (installed 2026-12-25; vasya-server and vasya-agent were not restarted).
+
 ## [0.55.0] - 2026-12-24
 
 ### Added
