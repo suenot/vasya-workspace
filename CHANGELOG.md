@@ -4,6 +4,17 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-24
+
+### Added
+- **Facebook messages in Vasya.** The loopback service [facebook-automation](https://github.com/suenot/facebook-automation) v1.2.0 drives Messenger's own page in a browser, like the services for the other networks, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation), v0.3.3. Ordinary and encrypted chats are in one list. The sign-in window also asks for the PIN of your encrypted chats; you can go on without it, and older encrypted messages then stay without text. A chat you open in Vasya is marked as read on Facebook. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-facebook` on 127.0.0.1:8802. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Fixed
+- **An X chat that failed to load no longer stays open in the background.** X marks every new message in an open chat as read, so messages could lose their unread mark on X for up to ten minutes. `install.sh` now takes [x-automation](https://github.com/suenot/x-automation) v0.2.2.
+
+### Changed
+- Pins vasya-engine v0.28.0 (vasya-server 0.17.0), vasyaapp v1.32.1 (vasya-mcp 0.7.1) and vasya-landing-astro v0.12.0; other pins as in 0.54.1. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.16.0` and `www.bak-1.31.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented Facebook inbox. The service also read real ordinary and encrypted chats. Nothing has been sent to a live chat yet.
+
 ## [0.54.1] - 2026-12-24
 
 ### Fixed

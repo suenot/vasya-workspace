@@ -9,8 +9,9 @@ case "$NETWORK" in
   pinterest) NAME=PINTEREST PORT=8800 ;;
   tiktok) NAME=TIKTOK PORT=8801 ;;
   threads) NAME=THREADS PORT=8798 ;;
+  facebook) NAME=FACEBOOK PORT=8802 ;;
   youtube) NAME=YOUTUBE PORT=8803 ;;
-  *) echo "usage: run-automation.sh linkedin|x|instagram|pinterest|tiktok|threads|youtube" >&2; exit 2 ;;
+  *) echo "usage: run-automation.sh linkedin|x|instagram|pinterest|tiktok|threads|facebook|youtube" >&2; exit 2 ;;
 esac
 HOME_DIR="$HOME/.vasya-web"
 # read without exporting: the service gets its own token and none of the other secrets
