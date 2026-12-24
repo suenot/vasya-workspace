@@ -4,6 +4,15 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-24
+
+### Added
+- **TikTok direct messages in Vasya.** The loopback service [tiktok-automation](https://github.com/suenot/tiktok-automation) v0.3.0 drives TikTok's own page in a browser, like the services for LinkedIn, X, Instagram and Pinterest, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation) v0.1.0. Reading leaves a chat unread on TikTok until you reply. A message holds up to 6000 characters. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-tiktok` on 127.0.0.1:8801. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Changed
+- pinterest-automation moves from v0.4.0 to v0.4.1.
+- Pins vasya-engine v0.25.0 (vasya-server 0.14.0), vasyaapp v1.29.0 (vasya-mcp 0.6.5) and vasya-landing-astro v0.9.0; other pins as in 0.51.0. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.13.0` and `www.bak-1.28.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented TikTok inbox. With a real account only reading was checked, for an hour on an empty inbox: a live conversation has not been read or answered yet.
+
 ## [0.51.0] - 2026-12-24
 
 ### Added

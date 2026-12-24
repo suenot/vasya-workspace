@@ -1,6 +1,6 @@
 # Pluggable messenger providers (T7)
 
-Goal: Telegram, Email, WhatsApp, Discord, LinkedIn, X, Instagram and Pinterest are separate modules behind one contract.
+Goal: Telegram, Email, WhatsApp, Discord, LinkedIn, X, Instagram, Pinterest and TikTok are separate modules behind one contract.
 You can add a provider, or switch one off, without touching the others.
 
 ## What meta-sovereign does (inspiration, JS, read-only study)
@@ -110,7 +110,7 @@ with an in-app warning about ToS and ban risk before the user links an account.
 9. Settings UI: WhatsApp accounts, QR link and reader are in vasyaapp 0.12.0 (Settings > Messengers). Email accounts followed later in Settings > Accounts. Not yet: enable/disable of providers, non-Telegram chats in the main chat list (chat ids there are numbers, provider chat ids are strings).
 
 10. ~~Discord bot~~ done in vasya-engine v0.17.0 (crate `vasya-channel-discord` on `twilight`, one gateway per bot started with the server, needs-reply list) and vasyaapp 1.18.0 (add-bot form, bot panel, live messages). Details: [discord.md](discord.md). Not yet: the personal Discord account (user token) as an opt-in sidecar, attachments.
-11. ~~LinkedIn~~ done in vasya-engine v0.19.0 and vasyaapp 1.21.0; ~~X~~ done in v0.22.1 and 1.26.0; ~~Instagram~~ done in v0.23.0 and 1.27.0; ~~Pinterest~~ done in v0.24.0 and 1.28.0. All four are clients of separate loopback services (crate `vasya-channel-automation`, one row per network). Details: [automation.md](automation.md). Not yet: attachments, Threads.
+11. ~~LinkedIn~~ done in vasya-engine v0.19.0 and vasyaapp 1.21.0; ~~X~~ done in v0.22.1 and 1.26.0; ~~Instagram~~ done in v0.23.0 and 1.27.0; ~~Pinterest~~ done in v0.24.0 and 1.28.0; ~~TikTok~~ done in v0.25.0 and 1.29.0. All five are clients of separate loopback services (crate `vasya-channel-automation`, one row per network). Details: [automation.md](automation.md). Not yet: attachments, Threads.
 12. ~~Email without an app password~~ done in vasya-engine v0.20.0 (macOS Mail and Google OAuth in `vasya-channel-email`) and vasyaapp 1.22.0. Details: [email.md](email.md).
 
 ### Open questions for you
