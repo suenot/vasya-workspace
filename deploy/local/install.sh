@@ -44,7 +44,7 @@ bash "$HERE/local-cert.sh" "$NAME" --no-trust
 # social network services (optional, need uv): pinned releases, each in its own environment
 AUTOMATION_AGENTS=()
 if command -v uv >/dev/null; then
-  for p in linkedin@v0.2.0 x@v0.2.0 instagram@v0.3.0 pinterest@v0.4.1 tiktok@v0.3.0; do
+  for p in linkedin@v0.2.1 x@v0.2.1 instagram@v0.3.1 pinterest@v0.4.2 tiktok@v0.3.1; do
     n="${p%@*}"
     UV_TOOL_DIR="$H/tools" UV_TOOL_BIN_DIR="$H/bin" uv tool install --quiet --force --python 3.13 "git+https://github.com/suenot/$n-automation@${p#*@}"
     AUTOMATION_AGENTS+=("com.suenot.vasya-$n")

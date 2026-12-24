@@ -4,6 +4,16 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.52.1] - 2026-12-24
+
+### Fixed
+- **An unconfirmed send is reported as unconfirmed.** LinkedIn, Instagram and Pinterest can accept a message without naming it. The service then looks it up in the conversation, and an identical message sent seconds earlier could be taken for the new one. Now only a message that was not there before the click counts; otherwise Vasya says that the outcome is unknown.
+- An answer to a send that stops halfway no longer holds a LinkedIn, Instagram or Pinterest account: it is given up after 20 seconds.
+- Ctrl+C during a `send` from the command line reports an unknown outcome once the message may have left, not a failure.
+
+### Changed
+- `install.sh` installs linkedin-automation v0.2.1, x-automation v0.2.1, instagram-automation v0.3.1, pinterest-automation v0.4.2 and tiktok-automation v0.3.1, all on [inbox-automation](https://github.com/suenot/inbox-automation) v0.3.0. Component pins as in 0.52.0. Deploy: the local instance runs them (installed 2026-12-24). Checked in the real browser against invented pages; nothing was sent to a network.
+
 ## [0.52.0] - 2026-12-24
 
 ### Added
