@@ -4,6 +4,14 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-24
+
+### Added
+- **Instagram direct messages in Vasya.** The loopback service [instagram-automation](https://github.com/suenot/instagram-automation) v0.3.0 drives Instagram's own page in a browser, like the services for LinkedIn and X, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation) v0.1.0. Reading leaves a chat unread on Instagram. A message holds up to 1000 characters, and the app says so before anything is sent. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-instagram` on 127.0.0.1:8799. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+
+### Changed
+- Pins vasya-engine v0.23.0 (vasya-server 0.12.0), vasyaapp v1.27.0 (vasya-mcp 0.6.3) and vasya-landing-astro v0.7.0; other pins as in 0.49.0. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.11.1` and `www.bak-1.26.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented Instagram inbox. With a real account only the sign-in state and the message field were checked, on an empty inbox: a live conversation has not been read or answered yet.
+
 ## [0.49.0] - 2026-12-24
 
 ### Added
