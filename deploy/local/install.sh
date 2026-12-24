@@ -5,8 +5,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WS="$(cd "$HERE/../.." && pwd)"
 H="$HOME/.vasya-web"
-mkdir -p "$H/bin" "$H/data" "$H/logs" "$H/wa-personal" "$H/linkedin" "$H/x" "$H/instagram" "$H/pinterest" "$H/tiktok" "$H/threads" "$HOME/Library/LaunchAgents"
-chmod 700 "$H" "$H/data" "$H/wa-personal" "$H/linkedin" "$H/x" "$H/instagram" "$H/pinterest" "$H/tiktok" "$H/threads"
+mkdir -p "$H/bin" "$H/data" "$H/logs" "$H/wa-personal" "$H/linkedin" "$H/x" "$H/instagram" "$H/pinterest" "$H/tiktok" "$H/threads" "$H/youtube" "$HOME/Library/LaunchAgents"
+chmod 700 "$H" "$H/data" "$H/wa-personal" "$H/linkedin" "$H/x" "$H/instagram" "$H/pinterest" "$H/tiktok" "$H/threads" "$H/youtube"
 
 if [ ! -f "$H/env" ]; then
   umask 077
@@ -15,7 +15,7 @@ fi
 # shared secret between vasya-server and the WhatsApp personal sidecar
 grep -q '^VASYA_WA_PERSONAL_TOKEN=' "$H/env" || echo "VASYA_WA_PERSONAL_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
 # shared secrets between vasya-server and the social network services
-for n in LINKEDIN X INSTAGRAM PINTEREST TIKTOK THREADS; do
+for n in LINKEDIN X INSTAGRAM PINTEREST TIKTOK THREADS YOUTUBE; do
   grep -q "^VASYA_${n}_TOKEN=" "$H/env" || echo "VASYA_${n}_TOKEN=$(openssl rand -hex 24)" >> "$H/env"
 done
 chmod 600 "$H/env"
@@ -44,13 +44,13 @@ bash "$HERE/local-cert.sh" "$NAME" --no-trust
 # social network services (optional, need uv): pinned releases, each in its own environment
 AUTOMATION_AGENTS=()
 if command -v uv >/dev/null; then
-  for p in linkedin@v0.2.1 x@v0.2.1 instagram@v0.3.2 pinterest@v0.4.2 tiktok@v0.3.1 threads@v1.1.0; do
+  for p in linkedin@v0.2.1 x@v0.2.1 instagram@v0.3.2 pinterest@v0.4.2 tiktok@v0.3.1 threads@v1.1.0 youtube@v0.3.0; do
     n="${p%@*}"
     UV_TOOL_DIR="$H/tools" UV_TOOL_BIN_DIR="$H/bin" uv tool install --quiet --force --python 3.13 "git+https://github.com/suenot/$n-automation@${p#*@}"
     AUTOMATION_AGENTS+=("com.suenot.vasya-$n")
   done
 else
-  echo "uv not found: LinkedIn, X, Instagram, Pinterest, TikTok and Threads are left out (https://docs.astral.sh/uv/)"
+  echo "uv not found: LinkedIn, X, Instagram, Pinterest, TikTok, Threads and YouTube are left out (https://docs.astral.sh/uv/)"
 fi
 
 ( cd "$WS/vasyaapp" && bun install --frozen-lockfile && VITE_VASYA_API_URL=http://127.0.0.1:8790 bun run build )

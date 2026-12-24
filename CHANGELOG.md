@@ -4,6 +4,15 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-24
+
+### Added
+- **YouTube comments in Vasya.** The loopback service [youtube-automation](https://github.com/suenot/youtube-automation) v0.3.0 drives YouTube Studio in a browser, like the services for the other six networks, and stands on the same [inbox-automation](https://github.com/suenot/inbox-automation), v0.3.2. YouTube has no direct messages, so a comment on your channel with its replies is one chat. New comments show up within about three minutes. `install.sh` adds the service as a launchd agent, `com.suenot.vasya-youtube` on 127.0.0.1:8803. Setup, limits and the account risk: [docs/automation.md](docs/automation.md).
+- **Public replies are kept apart from messages.** What you send to a YouTube chat everyone can read. The app says so in the list and in the field, and vasya-server refuses a reply that is not marked as public: 400, nothing is published. An agent has to pass `public` in `send_provider_message`.
+
+### Changed
+- Pins vasya-engine v0.27.0 (vasya-server 0.16.0), vasyaapp v1.31.0 (vasya-mcp 0.7.0) and vasya-landing-astro v0.11.0; other pins as in 0.53.0. Deploy: the local instance runs them (installed 2026-12-24, previous copies kept as `vasya-server.bak-0.15.0` and `www.bak-1.30.0`; vasya-agent was not restarted), and the site is live on www.vasya.app. Checked end to end with an invented YouTube channel. The service also read the comments of a real channel, without changing anything. No reply has been published under a real video yet.
+
 ## [0.53.0] - 2026-12-24
 
 ### Added
