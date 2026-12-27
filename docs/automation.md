@@ -39,6 +39,21 @@ A YouTube comment with its replies is one chat, and what you send there is a pub
 - the field says "Everyone can read your replies";
 - vasya-server refuses a reply that does not carry `"public": true` (400, nothing is published). The app adds it for a YouTube account; an agent has to pass `public` in `send_provider_message`.
 
+## Publish a post
+
+The "New Chat" menu has "New Post" when an account of X, Instagram or TikTok is connected. Choose the account, write the text, add photos or a video, and confirm: a post is seen by other people, so nothing goes out before that question. Publishing takes up to several minutes in the network's own page. The window may be closed; the result comes back with a link to the post, or with the reason why it was not published.
+
+| | Text only | Photos | Video | Longest text | Who sees it | AI label |
+|---|---|---|---|---|---|---|
+| X | yes | up to 4, 5 MB each | mp4, 512 MB | 25000 characters; X itself refuses more than 280 on a free account | everyone | no |
+| Instagram | no | up to 10, 30 MB each | mp4, 512 MB | 2200 characters | everyone | yes |
+| TikTok | no | up to 35, 20 MB each | mp4, mov, webm, 1 GB | 4000 characters | everyone, friends or only you | yes |
+
+- One request is published once. If the network does not confirm, the post counts as uncertain: look at your profile before you try again.
+- Each service publishes 5 posts a day per account (`X_AUTOMATION_DAILY_POSTS` and the same for the others).
+- Only a person can publish. vasya-server refuses a post without `public=true` in the address, and agent keys get 403 on these routes.
+- LinkedIn, Pinterest, Threads, Facebook and YouTube do not publish from Vasya yet.
+
 ## Another server
 
 vasya-server needs `AUTH_MODE=embedded` and two variables per network: `VASYA_LINKEDIN_URL` and `VASYA_LINKEDIN_TOKEN`, `VASYA_X_URL` and `VASYA_X_TOKEN`, `VASYA_INSTAGRAM_URL` and `VASYA_INSTAGRAM_TOKEN`, `VASYA_PINTEREST_URL` and `VASYA_PINTEREST_TOKEN`, `VASYA_TIKTOK_URL` and `VASYA_TIKTOK_TOKEN`, `VASYA_THREADS_URL` and `VASYA_THREADS_TOKEN`, `VASYA_FACEBOOK_URL` and `VASYA_FACEBOOK_TOKEN`, `VASYA_YOUTUBE_URL` and `VASYA_YOUTUBE_TOKEN`. The URL is a loopback http address; the token has at least 24 characters and equals the service's own `LINKEDIN_AUTOMATION_TOKEN`, `X_AUTOMATION_TOKEN`, `INSTAGRAM_AUTOMATION_TOKEN`, `PINTEREST_AUTOMATION_TOKEN`, `TIKTOK_AUTOMATION_TOKEN`, `THREADS_AUTOMATION_TOKEN`, `FACEBOOK_AUTOMATION_TOKEN` or `YOUTUBE_AUTOMATION_TOKEN`. A network without them answers 501. The sign-in window needs a screen on that computer. The engine built into the desktop app offers none of them.
@@ -48,6 +63,8 @@ vasya-server needs `AUTH_MODE=embedded` and two variables per network: `VASYA_LI
 `{network}` is `linkedin`, `x`, `instagram`, `pinterest`, `tiktok`, `threads`, `facebook` or `youtube`. Human session only (agent keys get 403): `GET` and `POST /api/v1/{network}/accounts`, `POST /api/v1/{network}/accounts/{acc}/login`, `DELETE /api/v1/{network}/accounts/{acc}`.
 
 Chats, history and sending use the generic routes `/api/v1/providers/{network}/accounts/{acc}/chats[/{chat}/messages]` and the MCP provider tools, with agent key scopes. `offset` of the history is the id of the oldest message already shown. Live messages arrive on `/events` as `{network}:new-message`, for example `linkedin:new-message`. When the network does not confirm a send, the answer is 502 and says the message may have been sent: look at the conversation before sending again.
+
+Posts are for a human session only too: `GET /api/v1/{network}/publishing` says what the network takes (`null` when it does not publish), `POST /api/v1/{network}/accounts/{acc}/posts?public=true` takes a multipart form (first the part `post` with JSON, then the files as `media`) and answers 202, and `GET /api/v1/{network}/accounts/{acc}/posts[/{request}]` gives the state: `preparing`, `submitting`, `published`, `failed` or `uncertain`.
 
 ## Limits
 
@@ -60,7 +77,7 @@ Chats, history and sending use the generic routes `/api/v1/providers/{network}/a
 - A long message to Instagram, Pinterest, TikTok, Threads or Facebook takes up to about a minute to send, because it is typed one character at a time.
 - YouTube comments have no unread mark, new ones show up within about three minutes, and an old comment has only an approximate date, because YouTube Studio says no more than "2 months ago".
 - New Pinterest messages show up within about 30 seconds: its page is asked for the list of conversations at that pace.
-- Checked so far: the services read real conversations on LinkedIn, Instagram, Threads and Facebook and real comments on YouTube; everything else, including the whole chain through Vasya for all eight networks, ran against invented conversations. No live X, Pinterest or TikTok chat has been read yet, and nothing has been sent to a live chat or published under a real video on any network.
+- Checked so far: the services read real conversations on LinkedIn, Instagram, Threads and Facebook and real comments on YouTube; everything else, including the whole chain through Vasya for all eight networks, ran against invented conversations. No live X, Pinterest or TikTok chat has been read yet, and nothing has been sent to a live chat or published under a real video on any network. Posts were checked in the live pages of X, Instagram and TikTok up to the last button, without the click. These parts need people with real accounts: [testers wanted](https://github.com/suenot/vasyaapp/issues/123).
 
 ## Add another network
 
