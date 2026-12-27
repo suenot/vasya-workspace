@@ -4,6 +4,15 @@ Architecture changes of the Vasya workspace, newest first (Keep a Changelog, Sem
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-27
+
+### Added
+- **Posts from Vasya to X, Instagram and TikTok.** "New Post" in the app takes a text, photos or a video, asks once more, and hands the post to the service of that network, which publishes it in the network's own page. The answer comes back as a link, a reason, or "not confirmed"; the same request is never published twice. Only a person can publish: vasya-server refuses a post without `public=true`, and agent keys get 403. Networks and limits: [docs/automation.md](docs/automation.md).
+- **The app for the iPhone can be built from source.** vasyaapp has a guide, [docs/ios.md](https://github.com/suenot/vasyaapp/blob/master/docs/ios.md), and the site has a ready prompt for Claude Code. Checked in the simulator, not on a real iPhone.
+
+### Changed
+- Pins vasya-engine v0.29.0 (vasya-server 0.18.0), vasyaapp v1.34.0 (vasya-mcp 0.7.1) and vasya-landing-astro v0.14.0; other pins as in 0.55.0. `install.sh` takes x-automation v0.3.0, instagram-automation v0.4.0 and tiktok-automation v0.4.0, which stand on [inbox-automation](https://github.com/suenot/inbox-automation) v0.4.0; the other five services stay on their versions. Deploy: the local instance runs them (installed 2026-12-27, previous copies kept as `vasya-server.bak-0.17.0` and `www.bak-1.32.1`; vasya-agent was not restarted), and the site is live on www.vasya.app. Posts were checked in the live pages up to the last button, without the click: nothing has been published yet.
+
 ## [0.55.1] - 2026-12-25
 
 ### Fixed
